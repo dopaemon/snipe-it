@@ -7,6 +7,7 @@ use App\Http\Requests\Traits\MayContainCustomFields;
 use App\Models\Asset;
 use App\Models\AssetModel;
 use App\Models\Setting;
+use App\Rules\AssetCannotBeCheckedOutToNondeployableStatus;
 use App\Rules\UniqueUndeleted;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Str;
@@ -80,6 +81,8 @@ class CreateMultipleAssetRequest extends ImageUploadRequest // should I extend f
         } else {
             $serial_rules[] = 'nullable';
         }
+
+        $modelRules['status_id'][] = new AssetCannotBeCheckedOutToNondeployableStatus;
 
         return array_merge($modelRules, [
             'serials.*' => $serial_rules,
