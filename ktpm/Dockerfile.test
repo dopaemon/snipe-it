@@ -1,0 +1,12 @@
+# Image chạy test KTPM: PHP 8.4 + extension của Snipe-IT + Microsoft PICT + Python 3.
+# PICT pin theo commit: bộ ca trong ktpm/cases/ chỉ tái lập đúng với cùng phiên bản PICT.
+FROM php:8.4-cli
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+RUN apt-get update && apt-get install -y git unzip cmake g++ make python3 && \
+    install-php-extensions gd ldap zip bcmath intl pdo_mysql pdo_sqlite exif pcov xml mbstring sodium && \
+    git clone https://github.com/microsoft/pict /tmp/pict && cd /tmp/pict && git checkout ab76c2548f551fcb46314e58653a1bd1172f3a72 && make -j4 && cp pict /usr/local/bin/ && rm -rf /tmp/pict
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN echo "memory_limit=2G" > /usr/local/etc/php/conf.d/mem.ini
+# PICT đọc sai file mô hình có ký tự UTF-8 (comment tiếng Việt) dưới locale C.
+ENV LC_ALL=C.UTF-8
+WORKDIR /app
