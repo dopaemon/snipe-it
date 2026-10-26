@@ -1,0 +1,13 @@
+# Mô hình M1 có đánh dấu giá trị âm (~) – cải tiến sau phân tích mutation.
+# Cùng tham số với m1.pict. PICT không ghép hai giá trị ~ vào cùng một ca, nên
+# một giá trị không hợp lệ không còn "che" các tương tác của những tham số khác
+# (xem ket_qua_kiem_thu.md, mutant MU06).
+
+Company:  Trong, CungCongTy, ~CongTyKhac
+Model:    ~FieldsetBatBuoc, FieldsetTuyChon, KhongFieldset
+Status:   Deployable, Pending, Archived, Undeployable
+Checkout: Khong, User, Location, Asset
+Location: Trong, CoGiaTri
+Supplier: Trong, CoGiaTri
+Cost:     Trong, HopLe, ~Am
+Tag:      Mot, Nhieu

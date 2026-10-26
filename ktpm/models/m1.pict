@@ -1,14 +1,16 @@
-# Mô hình M1 – form tạo tài sản (POST /hardware)
+# Mô hình M1 – form tạo tài sản (POST /hardware), bản chính thức cuối kỳ
 # Mỗi tham số đã được phân hoạch tương đương về các giá trị đại diện.
+#
+# Khác bản giữa kỳ: bỏ ràng buộc "Status <> Deployable => Checkout = Khong".
+# Ràng buộc đó loại khỏi bộ ca đúng những tổ hợp cần kiểm tra là hệ thống
+# có TỪ CHỐI hay không (ca âm), nên giờ chúng là ca hợp lệ của mô hình và
+# oracle mong đợi bị từ chối.
 
-Company:      Trong, CongTyCuaActor, CongTyKhac
-AssetModel:   CoFieldsetBatBuoc, CoFieldsetTuyChon, KhongFieldset
-Status:       Deployable, Pending, Undeployable, Archived
-Checkout:     Khong, User, Location, Asset
-Location:     Trong, CoGiaTri
-Supplier:     Trong, CoGiaTri
-PurchaseCost: Trong, HopLe, Am
-SoLuongTag:   1, Nhieu
-
-# Chỉ trạng thái Deployable mới được checkout ngay khi tạo.
-IF [Status] <> "Deployable" THEN [Checkout] = "Khong";
+Company:  Trong, CungCongTy, CongTyKhac
+Model:    FieldsetBatBuoc, FieldsetTuyChon, KhongFieldset
+Status:   Deployable, Pending, Archived, Undeployable
+Checkout: Khong, User, Location, Asset
+Location: Trong, CoGiaTri
+Supplier: Trong, CoGiaTri
+Cost:     Trong, HopLe, Am
+Tag:      Mot, Nhieu
