@@ -1,0 +1,17 @@
+VaiTro	FMCS	CongTy	LoaiDT	Dich
+UserKhongQuyen	Tat	KhacCongTy	Accessory	Location
+AdminCoQuyen	Tat	CungCongTy	License	Asset
+Superuser	Tat	CungCongTy	License	Asset
+UserKhongQuyen	Tat	CungCongTy	Component	Asset
+Superuser	Tat	KhacCongTy	Component	Asset
+AdminCoQuyen	Bat	KhacCongTy	Accessory	Location
+UserKhongQuyen	Bat	KhacCongTy	Accessory	Asset
+Superuser	Tat	KhacCongTy	Accessory	Asset
+UserKhongQuyen	Tat	KhacCongTy	Component	Asset
+AdminCoQuyen	Bat	CungCongTy	Asset	Location
+AdminCoQuyen	Tat	CungCongTy	Asset	User
+UserKhongQuyen	Tat	KhacCongTy	Accessory	Asset
+Superuser	Bat	KhacCongTy	Component	Asset
+UserKhongQuyen	Tat	CungCongTy	Asset	Location
+Superuser	Bat	CungCongTy	Consumable	User
+Superuser	Bat	CungCongTy	License	Asset
