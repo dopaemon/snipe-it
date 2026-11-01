@@ -1,29 +1,25 @@
 #!/usr/bin/env bash
-# run_pairwise_tests.sh - Điều phối sinh ca pairwise và thực thi kiểm thử PHP
-# Người thực hiện: Trần Nguyễn Tuấn Anh (dopaemon)
-
+# run_pairwise_tests.sh – sinh bộ ca bằng PICT rồi chạy harness PHPUnit cho từng bộ.
+# Kết quả JUnit XML và tóm tắt ghi vào ktpm/results/.
+# Dùng: [KTPM_RESULTS=ktpm/results] bash ktpm/scripts/run_pairwise_tests.sh [2way 3way random full]
 set -euo pipefail
+cd "$(dirname "$0")/../.."
 
-echo "=========================================================="
-echo "  KTPM R03-K06: SINH CA PAIRWISE VÀ KIỂM TRA ĐỘ PHỦ"
-echo "=========================================================="
+SUITES=("${@:-2way 3way random neg2way neg3way}")
+read -r -a SUITES <<< "${SUITES[*]}"
+RESULTS="${KTPM_RESULTS:-ktpm/results}"
+mkdir -p "$RESULTS"
+rm -f "$RESULTS/summary.txt"
 
-echo "[1/3] Chạy script ước lượng và kiểm tra độ phủ cặp M1/M2:"
-python3 ktpm/models/pairwise_estimate.py
+python3 ktpm/models/generate_suites.py | tee "$RESULTS/coverage.txt"
 
-echo ""
-echo "[2/3] Kiểm tra tệp mô hình PICT:"
-if command -v pict &>/dev/null; then
-  echo "PICT được tìm thấy. Đang sinh bộ ca kiểm thử chính thức:"
-  pict ktpm/models/m1_full.pict > ktpm/models/m1_pairwise_generated.tsv
-  pict ktpm/models/m2_full.pict > ktpm/models/m2_pairwise_generated.tsv
-  echo "Đã xuất: ktpm/models/m1_pairwise_generated.tsv ($(wc -l < ktpm/models/m1_pairwise_generated.tsv) dòng)"
-  echo "Đã xuất: ktpm/models/m2_pairwise_generated.tsv ($(wc -l < ktpm/models/m2_pairwise_generated.tsv) dòng)"
-else
-  echo "PICT CLI chưa cài đặt trên môi trường hiện tại, sử dụng dữ liệu draft tsv có sẵn."
-fi
-
-echo ""
-echo "[3/3] Trạng thái sẵn sàng cho kiểm thử tự động PHP (PHPUnit):"
-echo "Workflow CI/CD đã được cấu hình tại .github/workflows/ktpm-php-tests.yml"
-echo "=========================================================="
+for suite in "${SUITES[@]}"; do
+    for test in CreateAssetPairwiseTest CheckoutPermissionPairwiseTest; do
+        out="$RESULTS/${test}_${suite}"
+        start=$(date +%s)
+        KTPM_SUITE="$suite" vendor/bin/phpunit "tests/Feature/Ktpm/${test}.php" \
+            --log-junit "${out}.xml" > "${out}.log" 2>&1 || true
+        echo "${suite} ${test}: $(grep -E '^(OK|Tests:)' "${out}.log" | tail -1) ($(( $(date +%s) - start ))s)" \
+            | tee -a "$RESULTS/summary.txt"
+    done
+done
