@@ -1,0 +1,55 @@
+"""Đọc JUnit XML trong ktpm/results/ và in bảng metrics cho báo cáo phần G.
+
+Mỗi ca lỗi được quy về "lớp lỗi" theo tổ hợp tham số kích hoạt nó, nhờ đó so
+được bộ nào phát hiện bao nhiêu lớp lỗi (không chỉ bao nhiêu ca đỏ).
+
+Chạy: python3 ktpm/scripts/analyze_results.py [thư mục kết quả]
+"""
+
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+RESULTS = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parents[1] / "results"
+TESTS = {"m1": "CreateAssetPairwiseTest", "m2": "CheckoutPermissionPairwiseTest"}
+HEADERS = {
+    "m1": "Company Model Status Checkout Location Supplier Cost Tag".split(),
+    "m2": "VaiTro FMCS CongTy LoaiDT Dich".split(),
+}
+
+
+def defect_class(model: str, case: dict) -> str:
+    if model == "m1" and case["Status"] != "Deployable" and case["Checkout"] != "Khong":
+        return "D1: tạo tài sản trạng thái không deployable kèm checkout không bị chặn"
+    return "khác: " + ",".join(case.values())
+
+
+def load(model: str, suite: str):
+    path = RESULTS / f"{TESTS[model]}_{suite}.xml"
+    if not path.exists() or path.stat().st_size == 0:
+        return None
+    cases = ET.parse(path).getroot().iter("testcase")
+    total, failed = 0, []
+    for tc in cases:
+        total += 1
+        if tc.find("failure") is not None or tc.find("error") is not None:
+            label = re.search(r"#\d+ ([^\"]*)", tc.get("name")).group(1)
+            failed.append(dict(zip(HEADERS[model], label.split(","))))
+    return total, failed
+
+
+def main() -> None:
+    print(f"{'Mô hình':8}{'Bộ':8}{'Số ca':>7}{'Ca lỗi':>8}  Lớp lỗi phát hiện")
+    for model in TESTS:
+        for suite in ("2way", "3way", "random", "neg2way", "neg3way", "full"):
+            res = load(model, suite)
+            if res is None:
+                continue
+            total, failed = res
+            classes = sorted({defect_class(model, c) for c in failed})
+            print(f"{model.upper():8}{suite:8}{total:7}{len(failed):8}  {'; '.join(classes) or '-'}")
+
+
+if __name__ == "__main__":
+    main()
