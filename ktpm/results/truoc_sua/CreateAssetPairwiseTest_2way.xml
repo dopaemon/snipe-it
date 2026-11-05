@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Ktpm\CreateAssetPairwiseTest" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" tests="18" assertions="46" errors="0" failures="4" skipped="0" time="8.617460">
+    <testsuite name="Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle" tests="18" assertions="46" errors="0" failures="4" skipped="0" time="8.617460">
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#01 Trong,KhongFieldset,Archived,User,Trong,Trong,Trong,Mot&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="1" time="5.789248">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "2way#01 Trong,KhongFieldset,Archived,User,Trong,Trong,Trong,Mot"
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102</failure>
+      </testcase>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#02 CungCongTy,FieldsetBatBuoc,Archived,Khong,CoGiaTri,CoGiaTri,HopLe,Nhieu&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.176131"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#03 CongTyKhac,FieldsetTuyChon,Pending,User,CoGiaTri,Trong,Am,Nhieu&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.154908"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#04 CongTyKhac,FieldsetBatBuoc,Undeployable,Location,Trong,CoGiaTri,Am,Mot&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.150512"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#05 Trong,KhongFieldset,Undeployable,Asset,CoGiaTri,CoGiaTri,Trong,Nhieu&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="1" time="0.232582">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "2way#05 Trong,KhongFieldset,Undeployable,Asset,CoGiaTri,CoGiaTri,Trong,Nhieu"
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 2 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102</failure>
+      </testcase>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#06 CungCongTy,FieldsetTuyChon,Deployable,Location,Trong,Trong,HopLe,Nhieu&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="12" time="0.190873"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#07 Trong,FieldsetBatBuoc,Pending,Asset,Trong,Trong,HopLe,Mot&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.201844"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#08 Trong,FieldsetTuyChon,Archived,Location,CoGiaTri,CoGiaTri,Trong,Mot&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="1" time="0.178740">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "2way#08 Trong,FieldsetTuyChon,Archived,Location,CoGiaTri,CoGiaTri,Trong,Mot"
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102</failure>
+      </testcase>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#09 CungCongTy,KhongFieldset,Deployable,User,CoGiaTri,CoGiaTri,Am,Mot&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.144895"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#10 CongTyKhac,KhongFieldset,Pending,Khong,Trong,CoGiaTri,Trong,Mot&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.128045"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#11 CungCongTy,FieldsetBatBuoc,Pending,Location,Trong,CoGiaTri,Trong,Mot&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.150975"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#12 CongTyKhac,FieldsetTuyChon,Archived,Asset,Trong,Trong,Am,Mot&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.183855"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#13 Trong,FieldsetTuyChon,Undeployable,Khong,Trong,Trong,HopLe,Mot&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="6" time="0.154800"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#14 CungCongTy,KhongFieldset,Undeployable,User,Trong,Trong,HopLe,Nhieu&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="1" time="0.198616">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "2way#14 CungCongTy,KhongFieldset,Undeployable,User,Trong,Trong,HopLe,Nhieu"
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 2 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102</failure>
+      </testcase>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#15 Trong,FieldsetBatBuoc,Deployable,Khong,Trong,CoGiaTri,Am,Nhieu&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.146909"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#16 CongTyKhac,FieldsetBatBuoc,Deployable,User,CoGiaTri,CoGiaTri,Trong,Nhieu&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.144935"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#17 CungCongTy,KhongFieldset,Deployable,Asset,Trong,Trong,Am,Nhieu&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.161782"/>
+      <testcase name="test_create_asset_matches_oracle with data set &quot;2way#18 CongTyKhac,KhongFieldset,Undeployable,Location,CoGiaTri,CoGiaTri,HopLe,Nhieu&quot;" file="/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php" line="47" class="Tests\Feature\Ktpm\CreateAssetPairwiseTest" classname="Tests.Feature.Ktpm.CreateAssetPairwiseTest" assertions="2" time="0.127811"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

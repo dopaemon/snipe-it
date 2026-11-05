@@ -1,0 +1,31 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /app/phpunit.xml
+
+..FF...........F..                                                18 / 18 (100%)
+
+Time: 00:08.105, Memory: 93.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "random#03 CungCongTy,FieldsetTuyChon,Archived,Asset,Trong,Trong,HopLe,Mot" (['CungCongTy', 'FieldsetTuyChon', 'Archived', 'Asset', 'Trong', 'Trong', 'HopLe', 'Mot'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+2) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "random#04 CungCongTy,FieldsetTuyChon,Undeployable,User,Trong,Trong,Trong,Mot" (['CungCongTy', 'FieldsetTuyChon', 'Undeployable', 'User', 'Trong', 'Trong', 'Trong', 'Mot'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+3) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "random#16 Trong,KhongFieldset,Pending,Asset,Trong,Trong,HopLe,Nhieu" (['Trong', 'KhongFieldset', 'Pending', 'Asset', 'Trong', 'Trong', 'HopLe', 'Nhieu'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 2 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+FAILURES!
+Tests: 18, Assertions: 49, Failures: 3.

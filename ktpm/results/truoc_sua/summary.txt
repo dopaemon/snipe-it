@@ -1,0 +1,10 @@
+2way CreateAssetPairwiseTest: Tests: 18, Assertions: 46, Failures: 4. (9s)
+2way CheckoutPermissionPairwiseTest: OK (16 tests, 16 assertions) (8s)
+3way CreateAssetPairwiseTest: Tests: 65, Assertions: 179, Failures: 9. (16s)
+3way CheckoutPermissionPairwiseTest: OK (38 tests, 38 assertions) (11s)
+random CreateAssetPairwiseTest: Tests: 18, Assertions: 49, Failures: 3. (9s)
+random CheckoutPermissionPairwiseTest: OK (16 tests, 16 assertions) (8s)
+full CreateAssetPairwiseTest: Tests: 3456, Assertions: 9312, Failures: 576. (613s)
+full CheckoutPermissionPairwiseTest: OK (120 tests, 120 assertions) (28s)
+neg2way CreateAssetPairwiseTest: Tests: 33, Assertions: 114, Failures: 9.
+neg3way CreateAssetPairwiseTest: Tests: 97, Assertions: 301, Failures: 26.

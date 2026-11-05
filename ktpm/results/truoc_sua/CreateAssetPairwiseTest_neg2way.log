@@ -1,0 +1,67 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /work/phpunit.xml
+
+..F...FFFFF.FF.F.................                                 33 / 33 (100%)
+
+Time: 00:06.937, Memory: 93.00 MB
+
+There were 9 failures:
+
+1) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "neg2way#03 CungCongTy,FieldsetTuyChon,Pending,Location,CoGiaTri,CoGiaTri,Trong,Mot" (['CungCongTy', 'FieldsetTuyChon', 'Pending', 'Location', 'CoGiaTri', 'CoGiaTri', 'Trong', 'Mot'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/work/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+2) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "neg2way#07 CungCongTy,KhongFieldset,Undeployable,User,Trong,Trong,Trong,Mot" (['CungCongTy', 'KhongFieldset', 'Undeployable', 'User', 'Trong', 'Trong', 'Trong', 'Mot'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/work/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+3) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "neg2way#08 Trong,FieldsetTuyChon,Archived,User,CoGiaTri,CoGiaTri,Trong,Nhieu" (['Trong', 'FieldsetTuyChon', 'Archived', 'User', 'CoGiaTri', 'CoGiaTri', 'Trong', 'Nhieu'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 2 matches expected size 0.
+
+/work/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+4) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "neg2way#09 Trong,FieldsetTuyChon,Undeployable,Asset,CoGiaTri,CoGiaTri,HopLe,Mot" (['Trong', 'FieldsetTuyChon', 'Undeployable', 'Asset', 'CoGiaTri', 'CoGiaTri', 'HopLe', 'Mot'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/work/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+5) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "neg2way#10 Trong,KhongFieldset,Archived,Location,Trong,CoGiaTri,HopLe,Mot" (['Trong', 'KhongFieldset', 'Archived', 'Location', 'Trong', 'CoGiaTri', 'HopLe', 'Mot'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/work/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+6) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "neg2way#11 CungCongTy,KhongFieldset,Pending,Asset,Trong,Trong,Trong,Nhieu" (['CungCongTy', 'KhongFieldset', 'Pending', 'Asset', 'Trong', 'Trong', 'Trong', 'Nhieu'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 2 matches expected size 0.
+
+/work/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+7) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "neg2way#13 Trong,FieldsetTuyChon,Pending,User,CoGiaTri,Trong,Trong,Nhieu" (['Trong', 'FieldsetTuyChon', 'Pending', 'User', 'CoGiaTri', 'Trong', 'Trong', 'Nhieu'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 2 matches expected size 0.
+
+/work/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+8) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "neg2way#14 Trong,FieldsetTuyChon,Archived,Asset,CoGiaTri,Trong,Trong,Mot" (['Trong', 'FieldsetTuyChon', 'Archived', 'Asset', 'CoGiaTri', 'Trong', 'Trong', 'Mot'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/work/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+9) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "neg2way#16 Trong,FieldsetTuyChon,Undeployable,Location,CoGiaTri,Trong,Trong,Nhieu" (['Trong', 'FieldsetTuyChon', 'Undeployable', 'Location', 'CoGiaTri', 'Trong', 'Trong', 'Nhieu'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 2 matches expected size 0.
+
+/work/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+FAILURES!
+Tests: 33, Assertions: 114, Failures: 9.
