@@ -1,0 +1,10 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /work/phpunit.xml
+
+.................................                                 33 / 33 (100%)
+
+Time: 00:06.499, Memory: 95.00 MB
+
+OK (33 tests, 123 assertions)
