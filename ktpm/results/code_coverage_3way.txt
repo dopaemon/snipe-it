@@ -1,0 +1,8 @@
+App\Http\Controllers\Accessories\AccessoryCheckoutController	 Methods: 0.00% ( 0/ 4) Lines: 25.26% ( 48/190)
+App\Http\Controllers\Assets\AssetCheckoutController	 Methods: 0.00% ( 0/ 2) Lines: 33.33% ( 33/ 99)
+App\Http\Controllers\Assets\AssetsController	 Methods: 4.17% ( 1/24) Lines: 20.00% ( 91/455)
+App\Http\Controllers\Components\ComponentCheckoutController	 Methods: 0.00% ( 0/ 4) Lines: 20.30% ( 41/202)
+App\Http\Controllers\Consumables\ConsumableCheckoutController	 Methods: 0.00% ( 0/ 4) Lines: 25.51% ( 50/196)
+App\Http\Controllers\Licenses\LicenseCheckoutController	 Methods: 0.00% ( 0/ 8) Lines: 23.40% ( 62/265)
+App\Http\Requests\CreateMultipleAssetRequest	 Methods: 66.67% ( 2/ 3) Lines: 90.62% ( 29/ 32)
+App\Models\Traits\CompanyableTrait	 Methods: 66.67% ( 2/ 3) Lines: 69.23% ( 18/ 26)
