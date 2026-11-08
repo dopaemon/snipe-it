@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="366" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="16" y="24" font-size="16" font-weight="bold" fill="#0b0b0b">Số mutant bị phát hiện theo bộ ca</text>
+<text x="16" y="44" fill="#52514e">M1 có 6 mutant, M2 có 5 (MU10 là mutant tương đương, không bộ nào giết được)</text>
+<line x1="190.0" y1="50" x2="190.0" y2="326" stroke="#e1e0d9"/>
+<text x="190.0" y="344" fill="#52514e" text-anchor="middle">0</text>
+<line x1="266.7" y1="50" x2="266.7" y2="326" stroke="#e1e0d9"/>
+<text x="266.7" y="344" fill="#52514e" text-anchor="middle">1</text>
+<line x1="343.3" y1="50" x2="343.3" y2="326" stroke="#e1e0d9"/>
+<text x="343.3" y="344" fill="#52514e" text-anchor="middle">2</text>
+<line x1="420.0" y1="50" x2="420.0" y2="326" stroke="#e1e0d9"/>
+<text x="420.0" y="344" fill="#52514e" text-anchor="middle">3</text>
+<line x1="496.7" y1="50" x2="496.7" y2="326" stroke="#e1e0d9"/>
+<text x="496.7" y="344" fill="#52514e" text-anchor="middle">4</text>
+<line x1="573.3" y1="50" x2="573.3" y2="326" stroke="#e1e0d9"/>
+<text x="573.3" y="344" fill="#52514e" text-anchor="middle">5</text>
+<line x1="650.0" y1="50" x2="650.0" y2="326" stroke="#e1e0d9"/>
+<text x="650.0" y="344" fill="#52514e" text-anchor="middle">6</text>
+<text x="180" y="74" fill="#0b0b0b" text-anchor="end">M1 2way (18 ca)</text>
+<rect x="190" y="61" width="383.3" height="18" rx="2" fill="#2a78d6"><title>M1 2way (18 ca): 5/6 mutant</title></rect>
+<text x="579.3" y="74" fill="#52514e">5/6</text>
+<text x="180" y="104" fill="#0b0b0b" text-anchor="end">M1 3way (65 ca)</text>
+<rect x="190" y="91" width="383.3" height="18" rx="2" fill="#2a78d6"><title>M1 3way (65 ca): 5/6 mutant</title></rect>
+<text x="579.3" y="104" fill="#52514e">5/6</text>
+<text x="180" y="134" fill="#0b0b0b" text-anchor="end">M1 random (18 ca)</text>
+<rect x="190" y="121" width="383.3" height="18" rx="2" fill="#2a78d6"><title>M1 random (18 ca): 5/6 mutant</title></rect>
+<text x="579.3" y="134" fill="#52514e">5/6</text>
+<text x="180" y="164" fill="#0b0b0b" text-anchor="end">M1 neg2way (33 ca)</text>
+<rect x="190" y="151" width="460.0" height="18" rx="2" fill="#2a78d6"><title>M1 neg2way (33 ca): 6/6 mutant</title></rect>
+<text x="656.0" y="164" fill="#52514e">6/6</text>
+<text x="180" y="194" fill="#0b0b0b" text-anchor="end">M1 neg3way (97 ca)</text>
+<rect x="190" y="181" width="460.0" height="18" rx="2" fill="#2a78d6"><title>M1 neg3way (97 ca): 6/6 mutant</title></rect>
+<text x="656.0" y="194" fill="#52514e">6/6</text>
+<text x="180" y="224" fill="#0b0b0b" text-anchor="end">M2 2way (16 ca)</text>
+<rect x="190" y="211" width="230.0" height="18" rx="2" fill="#2a78d6"><title>M2 2way (16 ca): 3/5 mutant</title></rect>
+<text x="426.0" y="224" fill="#52514e">3/5</text>
+<text x="180" y="254" fill="#0b0b0b" text-anchor="end">M2 3way (38 ca)</text>
+<rect x="190" y="241" width="306.7" height="18" rx="2" fill="#2a78d6"><title>M2 3way (38 ca): 4/5 mutant</title></rect>
+<text x="502.7" y="254" fill="#52514e">4/5</text>
+<text x="180" y="284" fill="#0b0b0b" text-anchor="end">M2 random (16 ca)</text>
+<rect x="190" y="271" width="153.3" height="18" rx="2" fill="#2a78d6"><title>M2 random (16 ca): 2/5 mutant</title></rect>
+<text x="349.3" y="284" fill="#52514e">2/5</text>
+<text x="180" y="314" fill="#0b0b0b" text-anchor="end">M2 full (120 ca)</text>
+<rect x="190" y="301" width="306.7" height="18" rx="2" fill="#2a78d6"><title>M2 full (120 ca): 4/5 mutant</title></rect>
+<text x="502.7" y="314" fill="#52514e">4/5</text>
+</svg>

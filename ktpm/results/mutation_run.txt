@@ -1,0 +1,13 @@
+MU01	M1	X	X	X	X	X		Bỏ kiểm tra trạng thái deployable khi tạo kèm checkout (chính là D1) (13s)
+MU02	M1	X	X	X	X	X		Cho phép giá mua âm (26s)
+MU03	M1	X	X	X	X	X		Không chặn gán tài sản cho công ty khác, âm thầm đổi về công ty của actor (26s)
+MU04	M1	X	X	X	X	X		Chỉ chặn Archived, bỏ sót Pending và Undeployable (14s)
+MU05	M1	X	X	-	X	X		Tạo tài sản nhưng không thực hiện checkout (16s)
+MU06	M1	-	-	X	X	X		Mất nhà cung cấp khi tạo nhiều tag có Location (tương tác Tag x Location x Supplier) (25s)
+MU07	M2	X	X	-			X	Bỏ kiểm tra công ty khi đích là User (16s)
+MU08	M2	X	X	X			X	canCheckoutTo luôn coi như FMCS tắt (16s)
+MU09	M2	X	X	X			X	Policy checkout luôn cho phép (11s)
+MU10	M2	-	-	-			-	Bỏ điều kiện scope_locations_fmcs (mutant tương đương khi cấu hình mặc định) (32s)
+MU11	M2	-	X	-			X	License checkout sang Asset bỏ qua FMCS (cần Superuser x FMCS bật x khác công ty x License x Asset) (21s)
+
+[exited with code 0]

@@ -1,0 +1,12 @@
+mutant	model	2way	3way	random	neg2way	neg3way	full	mô tả
+MU01	M1	X	X	X	X	X		Bỏ kiểm tra trạng thái deployable khi tạo kèm checkout (chính là D1)
+MU02	M1	X	X	X	X	X		Cho phép giá mua âm
+MU03	M1	X	X	X	X	X		Không chặn gán tài sản cho công ty khác, âm thầm đổi về công ty của actor
+MU04	M1	X	X	X	X	X		Chỉ chặn Archived, bỏ sót Pending và Undeployable
+MU05	M1	X	X	-	X	X		Tạo tài sản nhưng không thực hiện checkout
+MU06	M1	-	-	X	X	X		Mất nhà cung cấp khi tạo nhiều tag có Location (tương tác Tag x Location x Supplier)
+MU07	M2	X	X	-			X	Bỏ kiểm tra công ty khi đích là User
+MU08	M2	X	X	X			X	canCheckoutTo luôn coi như FMCS tắt
+MU09	M2	X	X	X			X	Policy checkout luôn cho phép
+MU10	M2	-	-	-			-	Bỏ điều kiện scope_locations_fmcs (mutant tương đương khi cấu hình mặc định)
+MU11	M2	-	X	-			X	License checkout sang Asset bỏ qua FMCS (cần Superuser x FMCS bật x khác công ty x License x Asset)
