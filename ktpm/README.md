@@ -8,7 +8,7 @@ Phần còn lại của repo là mã nguồn Snipe-IT gốc, giữ nguyên tại
 |---|---|
 | Hệ thống kiểm thử | [grokability/snipe-it](https://github.com/grokability/snipe-it) – quản lý tài sản CNTT |
 | Kỹ thuật | K06 – Combinatorial / Pairwise Testing |
-| Commit pin | `81586d0b830c3a50d867b4382a0784f1ee705207` (tag `ktpm-baseline`) |
+| Commit pin | `81586d0b830c3a50d867b4382a0784f1ee705207` (mã ứng dụng gốc; nhánh này chỉ thêm `ktpm/`, `tests/Feature/Ktpm/` và bản sửa D1) |
 | Phiên bản ứng dụng | v8.8.0 – build 25378 |
 | Quản lý công việc | GitHub Project "Kiểm thử phần mềm" + Issues của repo |
 
@@ -26,16 +26,28 @@ Phần còn lại của repo là mã nguồn Snipe-IT gốc, giữ nguyên tại
 
 ```text
 ktpm/
-  README.md                 # Tài liệu on-boarding (file này)
-  scripts/setup_snipeit.sh  # Dựng hệ thống từ máy sạch
+  README.md                    # Tài liệu on-boarding (file này)
   models/
-    m1.pict                 # Mô hình M1 – form tạo tài sản
-    m2.pict                 # Mô hình M2 – quyền checkout
-    pairwise_estimate.py    # Sinh bộ ca pairwise sơ bộ và kiểm tra độ phủ cặp
-    m1_pairwise_draft.tsv   # 20 ca pairwise sơ bộ của M1
-    m2_pairwise_draft.tsv   # 16 ca pairwise sơ bộ của M2
+    m1.pict, m2.pict           # Mô hình PICT chính thức (cuối kỳ)
+    generate_suites.py         # Sinh bộ 2-way, 3-way, ngẫu nhiên, vét cạn + đo độ phủ t-way
+    oracle_m1_m2.md            # Bảng oracle M1, M2
+    pairwise_estimate.py, *_draft.tsv, *_full.pict   # Bản giữa kỳ, giữ để đối chiếu
+  cases/                       # Bộ ca do generate_suites.py sinh (<m>_<bộ>.tsv)
+  scripts/
+    setup_snipeit.sh           # Dựng hệ thống từ máy sạch
+    run_pairwise_tests.sh      # Sinh ca + chạy harness PHPUnit, xuất JUnit XML
+    analyze_results.py         # Bảng metrics và lớp lỗi từ JUnit XML
+    mutation_test.py           # Đánh giá khả năng phát hiện lỗi bằng mutant
+  results/                     # Log, JUnit XML, metrics (truoc_sua/, sau_sua/, mutation.tsv)
   docs/
-    figures/                # Sơ đồ use case, kiến trúc, luồng checkout
+    ket_qua_kiem_thu.md        # Phần G: metrics, defect, RCA, đánh giá
+    phan_tich_loi_cai_dat.md   # Phần C/H: sự cố cài đặt và cách sửa
+    figures/                   # Sơ đồ use case, kiến trúc, luồng checkout
+
+tests/Support/ProvidesPictCases.php          # Data provider đọc ktpm/cases/*.tsv
+tests/Feature/Ktpm/CreateAssetPairwiseTest.php         # Harness M1
+tests/Feature/Ktpm/CheckoutPermissionPairwiseTest.php  # Harness M2
+tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php  # Test hồi quy defect D1
 ```
 
 ## Môi trường
@@ -56,7 +68,6 @@ ktpm/
 ```bash
 git clone https://github.com/dopaemon/snipe-it.git
 cd snipe-it
-git checkout ktpm-baseline
 bash ktpm/scripts/setup_snipeit.sh
 ```
 
@@ -72,39 +83,71 @@ Sau khi chạy xong:
 2. **Lỗi seed `enable_sound`.** Nếu đã có user `admin` trước khi chạy `db:seed`,
    `SettingsSeeder.php:71` ghi cột `enable_sound` trong khi migration tạo `enable_sounds` → lỗi
    `Unknown column`. Chạy seed trên CSDL mới (như script) thì không gặp.
-3. **API token.** `php artisan snipeit:make-api-key` hiện thất bại; giả thuyết là môi trường dev chưa
-   sinh khóa Passport (đang theo dõi trong issue tương ứng). Các minh chứng hiện dùng nhánh web.
+3. **API token.** Script đã tự chạy `passport:install` (bước mà wizard web vẫn làm), nên
+   `docker exec snipeit php artisan snipeit:make-api-key --user_id=1` dùng được ngay.
+   Chi tiết: `docs/phan_tich_loi_cai_dat.md`, sự cố #3.
 4. Dự án dùng **Laravel Mix**, không có `npm run build`; dùng `npm run dev` / `npm run prod`.
 
 ## Mô hình pairwise
 
-Hai mô hình tham số đang dùng ở giai đoạn giữa kỳ:
+| Mô hình | Đối tượng | Tham số | Tổ hợp hợp lệ | 2-way | 3-way |
+|---|---|---|---|---|---|
+| M1 | Form tạo tài sản (`POST /hardware`) | 8 | 3.456 | 18 | 65 |
+| M2 | Quyền checkout 5 loại đối tượng | 5 | 120 | 16 | 38 |
 
-| Mô hình | Đối tượng | Tham số | Tổ hợp hợp lệ | Ca pairwise (sơ bộ) |
-|---|---|---|---|---|
-| M1 | Form tạo tài sản (`POST /hardware`) | 8 | 1.512 | 20 |
-| M2 | Quyền checkout | 5 | 120 | 16 |
+M1 bỏ ràng buộc `Status <> Deployable => Checkout = Khong` của giữa kỳ, vì ràng buộc đó loại
+đúng các ca âm cần kiểm tra (xem `models/m1.pict`).
 
-Sinh lại bộ ca sơ bộ và kiểm tra độ phủ cặp (chỉ cần Python 3, không cần thư viện ngoài):
+## Chạy kiểm thử
 
-```bash
-python3 ktpm/models/pairwise_estimate.py
-```
-
-Sinh bộ ca bằng [Microsoft PICT](https://github.com/microsoft/pict) (giai đoạn 2):
+Không cần cài PHP hay PICT trên máy host: dựng image có PHP 8.4, PICT và Python một lần.
 
 ```bash
-pict ktpm/models/m1.pict          # pairwise (2-way)
-pict ktpm/models/m1.pict /o:3     # 3-way để so sánh
+docker build -t ktpm-php - < ktpm/Dockerfile.test
+alias ktpm='docker run --rm -v "$PWD":/app -e DB_CONNECTION=sqlite_testing ktpm-php'
+ktpm composer install --no-interaction --no-scripts
+ktpm sh -c 'cp -n .env.testing.example .env.testing; cp -n .env.testing.example .env; php artisan key:generate; php artisan passport:keys'
 ```
+
+Sinh bộ ca (ghi vào `ktpm/cases/`) và in độ phủ 2-way / 3-way:
+
+```bash
+ktpm python3 ktpm/models/generate_suites.py
+```
+
+Chạy harness với một bộ ca (`KTPM_SUITE` = `2way` mặc định, `3way`, `random`, `full`):
+
+```bash
+ktpm php artisan test --compact tests/Feature/Ktpm
+docker run --rm -v "$PWD":/app -e DB_CONNECTION=sqlite_testing -e KTPM_SUITE=3way ktpm-php \
+  php artisan test --compact tests/Feature/Ktpm
+```
+
+Chạy mọi bộ, xuất JUnit XML + log vào `ktpm/results/`, rồi lập bảng metrics:
+
+```bash
+ktpm bash ktpm/scripts/run_pairwise_tests.sh 2way 3way random full
+ktpm python3 ktpm/scripts/analyze_results.py ktpm/results
+```
+
+Mutation testing (11 lỗi cài cố ý, khoảng 10 phút; script sửa file tại chỗ rồi khôi phục,
+nên chạy trên cây làm việc sạch):
+
+```bash
+ktpm python3 ktpm/scripts/mutation_test.py
+```
+
+Bộ `full` của M1 có 3.456 ca, mất khoảng 10 phút.
 
 ## Tiến độ
 
 | Phần | Nội dung | Trạng thái |
 |---|---|---|
 | A–C | Phân tích hệ thống, kiến trúc, môi trường | Hoàn thành (giữa kỳ) |
-| D | Kế hoạch kỹ thuật pairwise | Sơ bộ |
-| E | Mô hình tham số, bộ ca | Bản nháp |
-| F–H | Script tự động, kết quả, tái lập | Cuối kỳ |
+| D | Kế hoạch kỹ thuật pairwise | Hoàn thành |
+| E | Mô hình PICT, oracle, bộ ca 2/3-way | Hoàn thành |
+| F | Harness PHPUnit, JUnit XML | Hoàn thành |
+| G | So sánh 2-way/3-way/ngẫu nhiên, defect D1, mutation | Hoàn thành – `docs/ket_qua_kiem_thu.md` |
+| H | Tái lập trên máy sạch | Đã chạy trên Compose project mới; cần thử thêm trên máy thành viên khác |
 
 Chi tiết từng việc xem trong Issues và GitHub Project của repo.
