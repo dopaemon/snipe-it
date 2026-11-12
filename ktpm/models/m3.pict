@@ -1,0 +1,29 @@
+# Mô hình M3 – danh sách / tìm kiếm / bộ lọc tài sản: GET /api/v1/hardware
+# Dữ liệu cố định: 3 nhóm công ty (A, B, không công ty) x 6 loại tài sản
+#   rtd (sẵn sàng, chưa gán, requestable), dep (đã gán cho user), pen (pending),
+#   arc (archived), brk (undeployable), del (đã xóa mềm).
+# VaiTro: NguoiXemCongTyA chỉ có quyền assets.view và thuộc công ty A.
+# TimKiem: TheoTag = "KTPMX" (chỉ có trong asset_tag của rtd, arc, del);
+#          TheoNguoiDung = "Qzxuill" (họ của người đang giữ các tài sản dep);
+#          KhongKhop = chuỗi không có ở đâu.
+#          Json* = tìm kiếm nâng cao (tham số filter, chuỗi JSON):
+#            JsonTag {"asset_tag":"KTPMX"}, JsonPhuDinhTag {"asset_tag":"!KTPMX"},
+#            JsonNguoiGiu {"assigned_to":"Qzxuill"}, JsonChuaGiao {"assigned_to":"is:null"},
+#            JsonPhuDinhCongTy {"company":"!KTPM Cong ty B"},
+#            JsonHoac {"asset_tag":"KTPMX","assigned_to":"Qzxuill"} với filter_operator=or.
+# DoiTuongGiu: tài sản dep của công ty A luôn giao cho user "Mai Qzxuill"; của B và
+#              không công ty giao cho user đó hoặc cho location "Qzxuill Kho".
+# SapXep: ngoài tập kết quả, oracle kiểm tra thứ tự tăng dần theo tên đang hiển thị
+#         ở cột tương ứng (cột "Checked out to" hiện tên user / location / asset).
+
+VaiTro:        Superuser, NguoiXemCongTyA
+FMCS:          Bat, Tat
+Floater:       Bat, Tat
+HienLuuTru:    Bat, Tat
+LoaiTrangThai: Khong, RTD, Deployed, Pending, Archived, Undeployable, Requestable, Deleted
+StatusId:      Khong, Pending, Archived
+LocCongTy:     Khong, A, B
+TimKiem:       Khong, TheoTag, TheoNguoiDung, KhongKhop, JsonTag, JsonPhuDinhTag, JsonNguoiGiu, JsonChuaGiao, JsonPhuDinhCongTy, JsonHoac
+DanhMuc:       Khong, C1
+DoiTuongGiu:   User, Location
+SapXep:        MacDinh, status, model, category, manufacturer, assigned_to, company, location
