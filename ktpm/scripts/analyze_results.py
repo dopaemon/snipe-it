@@ -12,16 +12,19 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 RESULTS = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parents[1] / "results"
-TESTS = {"m1": "CreateAssetPairwiseTest", "m2": "CheckoutPermissionPairwiseTest"}
+TESTS = {"m1": "CreateAssetPairwiseTest", "m2": "CheckoutPermissionPairwiseTest", "m3": "AssetIndexFilterPairwiseTest"}
 HEADERS = {
     "m1": "Company Model Status Checkout Location Supplier Cost Tag".split(),
     "m2": "VaiTro FMCS CongTy LoaiDT Dich".split(),
+    "m3": "VaiTro FMCS Floater HienLuuTru LoaiTrangThai StatusId LocCongTy TimKiem DanhMuc DoiTuongGiu SapXep".split(),
 }
 
 
 def defect_class(model: str, case: dict) -> str:
     if model == "m1" and case["Status"] != "Deployable" and case["Checkout"] != "Khong":
         return "D1: tạo tài sản trạng thái không deployable kèm checkout không bị chặn"
+    if model == "m3" and case["SapXep"] == "assigned_to" and case["DoiTuongGiu"] == "Location":
+        return "D2: sắp xếp theo người giữ dùng tên user trùng id với location"
     return "khác: " + ",".join(case.values())
 
 

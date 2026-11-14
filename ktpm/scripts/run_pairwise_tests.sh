@@ -14,7 +14,9 @@ rm -f "$RESULTS/summary.txt"
 python3 ktpm/models/generate_suites.py | tee "$RESULTS/coverage.txt"
 
 for suite in "${SUITES[@]}"; do
-    for test in CreateAssetPairwiseTest CheckoutPermissionPairwiseTest; do
+    for pair in m1:CreateAssetPairwiseTest m2:CheckoutPermissionPairwiseTest m3:AssetIndexFilterPairwiseTest; do
+        model="${pair%%:*}" test="${pair#*:}"
+        [ -f "ktpm/cases/${model}_${suite}.tsv" ] || continue
         out="$RESULTS/${test}_${suite}"
         start=$(date +%s)
         KTPM_SUITE="$suite" vendor/bin/phpunit "tests/Feature/Ktpm/${test}.php" \
