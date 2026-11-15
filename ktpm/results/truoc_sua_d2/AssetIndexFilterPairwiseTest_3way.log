@@ -1,0 +1,39 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /app/phpunit.xml
+
+...............................................................  63 / 640 (  9%)
+...................F........................................... 126 / 640 ( 19%)
+............................................................... 189 / 640 ( 29%)
+............................................................... 252 / 640 ( 39%)
+............................................................... 315 / 640 ( 49%)
+............................................................... 378 / 640 ( 59%)
+............................................................... 441 / 640 ( 68%)
+............................................................... 504 / 640 ( 78%)
+............................................................... 567 / 640 ( 88%)
+............................................................... 630 / 640 ( 98%)
+..........                                                      640 / 640 (100%)
+
+Time: 04:05.205, Memory: 130.50 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Ktpm\AssetIndexFilterPairwiseTest::test_asset_index_matches_oracle with data set "3way#83 Superuser,Bat,Tat,Bat,Deployed,Khong,Khong,JsonHoac,Khong,Location,assigned_to" (['Superuser', 'Bat', 'Tat', 'Bat', 'Deployed', 'Khong', 'Khong', 'JsonHoac', 'Khong', 'Location', 'assigned_to'])
+Rows are not ordered by assigned_to asc.
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'Mai Qzxuill',
++    0 => 'Qzxuill Kho',
+     1 => 'Qzxuill Kho',
+-    2 => 'Qzxuill Kho',
++    2 => 'Mai Qzxuill',
+ ]
+
+/app/tests/Feature/Ktpm/AssetIndexFilterPairwiseTest.php:204
+
+FAILURES!
+Tests: 640, Assertions: 2478, Failures: 1.
