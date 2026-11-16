@@ -28,7 +28,7 @@ Phần còn lại của repo là mã nguồn Snipe-IT gốc, giữ nguyên tại
 ktpm/
   README.md                    # Tài liệu on-boarding (file này)
   models/
-    m1.pict, m2.pict           # Mô hình PICT chính thức (cuối kỳ)
+    m1.pict, m2.pict, m3.pict  # Mô hình PICT chính thức (cuối kỳ)
     generate_suites.py         # Sinh bộ 2-way, 3-way, ngẫu nhiên, vét cạn + đo độ phủ t-way
     oracle_m1_m2.md            # Bảng oracle M1, M2
     pairwise_estimate.py, *_draft.tsv, *_full.pict   # Bản giữa kỳ, giữ để đối chiếu
@@ -47,7 +47,9 @@ ktpm/
 tests/Support/ProvidesPictCases.php          # Data provider đọc ktpm/cases/*.tsv
 tests/Feature/Ktpm/CreateAssetPairwiseTest.php         # Harness M1
 tests/Feature/Ktpm/CheckoutPermissionPairwiseTest.php  # Harness M2
+tests/Feature/Ktpm/AssetIndexFilterPairwiseTest.php    # Harness M3
 tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php  # Test hồi quy defect D1
+tests/Feature/Ktpm/SortAssetsByAssignedToTest.php       # Test hồi quy defect D2
 ```
 
 ## Môi trường
@@ -94,6 +96,7 @@ Sau khi chạy xong:
 |---|---|---|---|---|---|
 | M1 | Form tạo tài sản (`POST /hardware`) | 8 | 3.456 | 18 | 65 |
 | M2 | Quyền checkout 5 loại đối tượng | 5 | 120 | 16 | 38 |
+| M3 | Danh sách / lọc / sắp xếp tài sản (`GET /api/v1/hardware`) | 11 | 368.640 | 85 | 640 |
 
 M1 bỏ ràng buộc `Status <> Deployable => Checkout = Khong` của giữa kỳ, vì ràng buộc đó loại
 đúng các ca âm cần kiểm tra (xem `models/m1.pict`).
@@ -147,7 +150,7 @@ Bộ `full` của M1 có 3.456 ca, mất khoảng 10 phút.
 | D | Kế hoạch kỹ thuật pairwise | Hoàn thành |
 | E | Mô hình PICT, oracle, bộ ca 2/3-way | Hoàn thành |
 | F | Harness PHPUnit, JUnit XML | Hoàn thành |
-| G | So sánh 2-way/3-way/ngẫu nhiên, defect D1, mutation | Hoàn thành – `docs/ket_qua_kiem_thu.md` |
+| G | So sánh 2-way/3-way/ngẫu nhiên, defect D1, D2, mutation | Hoàn thành – `docs/ket_qua_kiem_thu.md` |
 | H | Tái lập trên máy sạch | Đã chạy trên Compose project mới; cần thử thêm trên máy thành viên khác |
 
 Chi tiết từng việc xem trong Issues và GitHub Project của repo.

@@ -16,9 +16,15 @@ Số liệu thô: `ktpm/results/` (JUnit XML, log, `coverage.txt`, `mutation.tsv
 | M2 – quyền checkout | 5 | 120 | 2way | 16 | 82/82 | 131/210 |
 | | | | 3way | 38 | 82/82 | 210/210 |
 | | | | random | 16 | 66/82 | 107/210 |
+| M3 – danh sách / lọc / sắp xếp tài sản | 11 | 368.640 ** | 2way | 85 | 833/833 | 5884/8966 |
+| | | | 3way | 640 | 833/833 | 8966/8966 |
+| | | | random | 85 | 749/833 | 5366/8966 |
 
 \* 3 cặp thiếu là các cặp gồm hai giá trị âm (`CongTyKhac`, `FieldsetBatBuoc`, `Am`); PICT cố ý không ghép
 chúng vì mỗi ca chỉ được có một lý do bị từ chối.
+
+\** M3 không có ràng buộc; không chạy vét cạn (368.640 ca × ~0,38 s ≈ 39 giờ). Bộ random của M3 chọn ngẫu nhiên từng
+giá trị (seed 20261128), độ phủ đo trên tích Descartes.
 
 **Sửa số liệu giữa kỳ (Bảng 4.4).** Bảng 4.4 ghi 3-way là 220 (M1) và 82 (M2), không khớp với nguồn nào.
 Chạy PICT trên mô hình giữa kỳ (M1 còn ràng buộc, 1.512 tổ hợp) cho 21 ca 2-way, 73 ca 3-way; M2 là 16 / 38.
@@ -38,6 +44,12 @@ defect D1 bên dưới không thể bị phát hiện.
   Superuser checkout sang Location). Ngoại lệ cuối lấy từ `CompanyableTrait::canCheckoutTo()`
   (`app/Models/Traits/CompanyableTrait.php:86`): khi `scope_locations_fmcs` tắt, đích Location
   được miễn kiểm tra công ty.
+- M3 (`GET /api/v1/hardware`): mỗi ca dựng 18 tài sản cố định (3 nhóm công ty × 6 loại: sẵn sàng,
+  đã giao, pending, archived, undeployable, đã xóa). Oracle `expectListed()` tính từ mô tả dữ liệu, không
+  đọc mã: tài sản hiện ra khi và chỉ khi qua được phạm vi công ty (FMCS, floater), `status_type`,
+  `status_id`, `show_archived_in_list`, `company_id`, tìm kiếm thường hoặc nâng cao (JSON, phủ định `!`,
+  `is:null`, `filter_operator=or`) và `category_id`. Harness so tập id, `total`, và nếu có `sort` thì
+  kiểm tra thứ tự tăng dần theo **tên đang hiển thị** ở cột đó.
 
 ## 2. Kết quả chạy
 
@@ -50,15 +62,19 @@ defect D1 bên dưới không thể bị phát hiện.
 | M1 | neg3way | 97 | 26 | 0 | 15 s * |
 | M1 | full | 3.456 | 576 | 0 | 613 s |
 | M2 | 2way / 3way / random / full | 16 / 38 / 16 / 120 | 0 | 0 | 8 / 11 / 8 / 28 s |
+| M3 | 2way | 85 | **0** | 0 | 36 s |
+| M3 | 3way | 640 | **1** (D2) | 0 | 245 s |
+| M3 | random | 85 | 0 | 0 | 35 s |
 
 \* Bộ neg chạy trên SQLite in-memory (`sqlite_testing`), các bộ khác chạy trên file SQLite, nên thời gian không so sánh trực tiếp được.
+Các bộ M3 chạy trên `sqlite_testing`; số liệu M3 trước / sau sửa ở `results/truoc_sua_d2/`, `results/sau_sua_d2/`.
 
-Mọi ca đỏ trước sửa đều thuộc **một** lớp lỗi D1 (`analyze_results.py`). Bộ full xác nhận không còn lớp
+Với M1, mọi ca đỏ trước sửa đều thuộc **một** lớp lỗi D1 (`analyze_results.py`). Bộ full xác nhận không còn lớp
 lỗi nào khác trong không gian mô hình: 576 = 8 tổ hợp (Company, Model, Cost) hợp lệ × 72, nghĩa là D1
 chỉ lộ khi không có giá trị nào khác làm request bị từ chối trước.
 
 Bộ đầy đủ test hiện có của Snipe-IT (5.105 test) chạy xanh trên commit pin, tức là chính bộ test của dự án
-không bắt được D1.
+không bắt được D1 và D2.
 
 ## 3. Danh sách defect và phân tích nguyên nhân gốc
 
@@ -74,6 +90,24 @@ không bắt được D1.
 | Nguyên nhân gốc | `app/Http/Requests/CreateMultipleAssetRequest.php` lấy rule từ `Asset::$rules` mà không thêm `AssetCannotBeCheckedOutToNondeployableStatus`; chỉ `StoreAssetRequest` (API) có rule này (`StoreAssetRequest.php:62`). `AssetsController::store()` gọi `$asset->checkOut()` vô điều kiện (dòng 284–285), và `Asset::checkOut()` không kiểm tra `availableForCheckout()`. Comment trong file (`// should I extend from StoreAssetRequest? FIXME`) cho thấy hai request bị tách và lệch nhau |
 | Sửa | Thêm rule vào `status_id` của `CreateMultipleAssetRequest` (3 dòng) |
 | Kiểm chứng | `tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php`: 3 ca web đỏ trước sửa, xanh sau sửa; 3 ca API xanh cả hai lần (đối chứng). 637 test Assets/Checkouts/Ktpm vẫn xanh |
+
+### D2 – Sắp xếp danh sách tài sản theo "Checked out to" sai khi người giữ là location hoặc asset
+
+| Mục | Nội dung |
+|---|---|
+| Mức độ | Thấp: sai thứ tự hiển thị, không sai dữ liệu. Ảnh hưởng cả trang danh sách tài sản và màn hình bulk (`BulkAssetsController`) |
+| Phát hiện bởi | M3 3way ca #83 `Superuser,Bat,Tat,Bat,Deployed,Khong,Khong,JsonHoac,Khong,Location,assigned_to` |
+| Tái hiện | Giao tài sản X cho location id N, có user id N tên "Mai". `GET /api/v1/hardware?sort=assigned_to&order=asc` |
+| Mong đợi | X xếp theo tên location (tên đang hiện ở cột "Checked out to") |
+| Thực tế | X xếp theo tên **user id N** – một người không liên quan; nếu không có user id N thì X bị xếp như chưa giao |
+| Nguyên nhân gốc | `Asset::scopeOrderAssigned()` join `users` theo `assets.assigned_to = users.id` mà không xét `assigned_type`. `assigned_to` là khóa đa hình (user / location / asset). Các join khác trong cùng file (`advancedTextSearch`, dòng 1600–1642) đều có điều kiện `assigned_type`; riêng hai scope sắp xếp thì không. `scopeOrderByJobTitle()` mắc đúng lỗi này |
+| Sửa | `app/Models/Asset.php`: join riêng users / locations / assets theo `assigned_type`, sắp xếp theo `COALESCE(tên user, tên location, tên asset)`; thêm điều kiện `assigned_type` vào join của jobtitle |
+| Kiểm chứng | `tests/Feature/Ktpm/SortAssetsByAssignedToTest.php`: 2 test đỏ trước sửa, xanh sau sửa |
+
+**Vì sao 2way bỏ sót.** Cả 4 ca 2way có cặp (`DoiTuongGiu=Location`, `SapXep=assigned_to`) đều kèm một bộ lọc
+loại hết tài sản đã giao (Requestable, RTD, `status_id=Archived`, lọc công ty A). Kết quả rỗng ở đúng phần
+cần so, nên lỗi bị che (masking, như MU06). Lỗi chỉ lộ khi thêm điều kiện thứ ba làm tài sản đã giao hiện
+ra (ở #83 là `LoaiTrangThai=Deployed`), tức là tương tác 3 tham số. Bộ random cùng kích thước cũng bỏ sót.
 
 ### Lỗi oracle O1 (không phải defect)
 
