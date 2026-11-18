@@ -1,0 +1,21 @@
+diff --git a/app/Http/Requests/CreateMultipleAssetRequest.php b/app/Http/Requests/CreateMultipleAssetRequest.php
+index b23b84fe10..3153ced806 100644
+--- a/app/Http/Requests/CreateMultipleAssetRequest.php
++++ b/app/Http/Requests/CreateMultipleAssetRequest.php
+@@ -7,6 +7,7 @@ use App\Http\Requests\Traits\MayContainCustomFields;
+ use App\Models\Asset;
+ use App\Models\AssetModel;
+ use App\Models\Setting;
++use App\Rules\AssetCannotBeCheckedOutToNondeployableStatus;
+ use App\Rules\UniqueUndeleted;
+ use Illuminate\Contracts\Validation\ValidationRule;
+ use Illuminate\Support\Str;
+@@ -81,6 +82,8 @@ class CreateMultipleAssetRequest extends ImageUploadRequest // should I extend f
+             $serial_rules[] = 'nullable';
+         }
+ 
++        $modelRules['status_id'][] = new AssetCannotBeCheckedOutToNondeployableStatus;
++
+         return array_merge($modelRules, [
+             'serials.*' => $serial_rules,
+             'asset_tags.*' => $asset_tag_rules,

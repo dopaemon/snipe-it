@@ -8,7 +8,7 @@ use App\Models\User;
 use Tests\TestCase;
 
 /**
- * Regression for defect D2 (found by model M3): sorting the asset list by
+ * Reproduces defect D2 (found by model M3; red on the pinned code, see ktpm/de_xuat_sua/D2.patch): sorting the asset list by
  * "Checked out to" must order by the name that column shows, whatever the
  * assignee type is, not by whichever user happens to share the assignee's id.
  */

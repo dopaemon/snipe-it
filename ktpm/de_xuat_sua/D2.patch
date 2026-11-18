@@ -1,0 +1,36 @@
+diff --git a/app/Models/Asset.php b/app/Models/Asset.php
+index 594b254553..b8172d6940 100644
+--- a/app/Models/Asset.php
++++ b/app/Models/Asset.php
+@@ -2240,7 +2240,19 @@ class Asset extends Depreciable
+      */
+     public function scopeOrderAssigned($query, $order)
+     {
+-        return $query->leftJoin('users as users_sort', 'assets.assigned_to', '=', 'users_sort.id')->select('assets.*')->orderBy('users_sort.first_name', $order)->orderBy('users_sort.last_name', $order);
++        // assigned_to is polymorphic, so each join must also match assigned_type, otherwise an asset
++        // checked out to location/asset #N sorts under whichever user happens to have id N.
++        $wrap = fn ($column) => $query->getQuery()->getGrammar()->wrap($column);
++
++        return $query->leftJoin('users as users_sort', function ($join) {
++            $join->on('users_sort.id', '=', 'assets.assigned_to')->where('assets.assigned_type', '=', User::class);
++        })->leftJoin('locations as locations_sort', function ($join) {
++            $join->on('locations_sort.id', '=', 'assets.assigned_to')->where('assets.assigned_type', '=', Location::class);
++        })->leftJoin('assets as assets_sort', function ($join) {
++            $join->on('assets_sort.id', '=', 'assets.assigned_to')->where('assets.assigned_type', '=', self::class);
++        })->select('assets.*')
++            ->orderByRaw('COALESCE('.$wrap('users_sort.first_name').', '.$wrap('locations_sort.name').', '.$wrap('assets_sort.name').') '.$order)
++            ->orderBy('users_sort.last_name', $order);
+     }
+ 
+     /**
+@@ -2394,7 +2406,9 @@ class Asset extends Depreciable
+      */
+     public function scopeOrderByJobTitle($query, $order)
+     {
+-        return $query->leftJoin('users as users_sort', 'assets.assigned_to', '=', 'users_sort.id')->select('assets.*')->orderBy('users_sort.jobtitle', $order);
++        return $query->leftJoin('users as users_sort', function ($join) {
++            $join->on('users_sort.id', '=', 'assets.assigned_to')->where('assets.assigned_type', '=', User::class);
++        })->select('assets.*')->orderBy('users_sort.jobtitle', $order);
+     }
+ 
+     /**
