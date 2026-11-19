@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="8" assertions="13" errors="0" failures="5" skipped="0" time="3.898270">
+    <testsuite name="Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest" file="/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php" tests="6" assertions="9" errors="0" failures="3" skipped="0" time="3.427311">
+      <testsuite name="Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest::test_web_create_refuses_checkout_to_nondeployable_status" tests="3" assertions="3" errors="0" failures="3" skipped="0" time="3.098651">
+        <testcase name="test_web_create_refuses_checkout_to_nondeployable_status with data set &quot;pending&quot;" file="/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php" line="29" class="Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest" classname="Tests.Feature.Ktpm.NondeployableCheckoutOnCreateTest" assertions="1" time="2.821367">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest::test_web_create_refuses_checkout_to_nondeployable_status with data set "pending"
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php:41</failure>
+        </testcase>
+        <testcase name="test_web_create_refuses_checkout_to_nondeployable_status with data set &quot;archived&quot;" file="/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php" line="29" class="Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest" classname="Tests.Feature.Ktpm.NondeployableCheckoutOnCreateTest" assertions="1" time="0.146047">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest::test_web_create_refuses_checkout_to_nondeployable_status with data set "archived"
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php:41</failure>
+        </testcase>
+        <testcase name="test_web_create_refuses_checkout_to_nondeployable_status with data set &quot;undeployable&quot;" file="/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php" line="29" class="Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest" classname="Tests.Feature.Ktpm.NondeployableCheckoutOnCreateTest" assertions="1" time="0.131236">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest::test_web_create_refuses_checkout_to_nondeployable_status with data set "undeployable"
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php:41</failure>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest::test_api_create_refuses_checkout_to_nondeployable_status" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.328661">
+        <testcase name="test_api_create_refuses_checkout_to_nondeployable_status with data set &quot;pending&quot;" file="/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php" line="47" class="Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest" classname="Tests.Feature.Ktpm.NondeployableCheckoutOnCreateTest" assertions="2" time="0.118316"/>
+        <testcase name="test_api_create_refuses_checkout_to_nondeployable_status with data set &quot;archived&quot;" file="/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php" line="47" class="Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest" classname="Tests.Feature.Ktpm.NondeployableCheckoutOnCreateTest" assertions="2" time="0.104846"/>
+        <testcase name="test_api_create_refuses_checkout_to_nondeployable_status with data set &quot;undeployable&quot;" file="/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php" line="47" class="Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest" classname="Tests.Feature.Ktpm.NondeployableCheckoutOnCreateTest" assertions="2" time="0.105499"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Tests\Feature\Ktpm\SortAssetsByAssignedToTest" file="/app/tests/Feature/Ktpm/SortAssetsByAssignedToTest.php" tests="2" assertions="4" errors="0" failures="2" skipped="0" time="0.470959">
+      <testcase name="test_sort_by_assigned_to_uses_the_assignee_name_for_every_assignee_type" file="/app/tests/Feature/Ktpm/SortAssetsByAssignedToTest.php" line="17" class="Tests\Feature\Ktpm\SortAssetsByAssignedToTest" classname="Tests.Feature.Ktpm.SortAssetsByAssignedToTest" assertions="2" time="0.283193">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Ktpm\SortAssetsByAssignedToTest::test_sort_by_assigned_to_uses_the_assignee_name_for_every_assignee_type
+Assets are not ordered by assignee name (asc).
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &amp;0 [
+     0 =&gt; 'D2-NONE',
+-    1 =&gt; 'D2-ASSET',
+-    2 =&gt; 'D2-USER',
+-    3 =&gt; 'D2-LOCATION',
++    1 =&gt; 'D2-LOCATION',
++    2 =&gt; 'D2-ASSET',
++    3 =&gt; 'D2-USER',
+ ]
+
+/app/tests/Feature/Ktpm/SortAssetsByAssignedToTest.php:42</failure>
+      </testcase>
+      <testcase name="test_sort_by_jobtitle_ignores_users_that_only_share_the_assignee_id" file="/app/tests/Feature/Ktpm/SortAssetsByAssignedToTest.php" line="46" class="Tests\Feature\Ktpm\SortAssetsByAssignedToTest" classname="Tests.Feature.Ktpm.SortAssetsByAssignedToTest" assertions="2" time="0.187766">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Ktpm\SortAssetsByAssignedToTest::test_sort_by_jobtitle_ignores_users_that_only_share_the_assignee_id
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &amp;0 [
+-    0 =&gt; 'D2-USER',
+-    1 =&gt; 'D2-LOCATION',
++    0 =&gt; 'D2-LOCATION',
++    1 =&gt; 'D2-USER',
+ ]
+
+/app/tests/Feature/Ktpm/SortAssetsByAssignedToTest.php:65</failure>
+      </testcase>
+    </testsuite>
+  </testsuite>
+</testsuites>

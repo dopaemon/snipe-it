@@ -1,0 +1,37 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /app/phpunit.xml
+
+F...F..F.....F....                                                18 / 18 (100%)
+
+Time: 00:05.455, Memory: 93.00 MB
+
+There were 4 failures:
+
+1) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "2way#01 Trong,KhongFieldset,Archived,User,Trong,Trong,Trong,Mot" (['Trong', 'KhongFieldset', 'Archived', 'User', 'Trong', 'Trong', 'Trong', 'Mot'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+2) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "2way#05 Trong,KhongFieldset,Undeployable,Asset,CoGiaTri,CoGiaTri,Trong,Nhieu" (['Trong', 'KhongFieldset', 'Undeployable', 'Asset', 'CoGiaTri', 'CoGiaTri', 'Trong', 'Nhieu'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 2 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+3) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "2way#08 Trong,FieldsetTuyChon,Archived,Location,CoGiaTri,CoGiaTri,Trong,Mot" (['Trong', 'FieldsetTuyChon', 'Archived', 'Location', 'CoGiaTri', 'CoGiaTri', 'Trong', 'Mot'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 1 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+4) Tests\Feature\Ktpm\CreateAssetPairwiseTest::test_create_asset_matches_oracle with data set "2way#14 CungCongTy,KhongFieldset,Undeployable,User,Trong,Trong,HopLe,Nhieu" (['CungCongTy', 'KhongFieldset', 'Undeployable', 'User', 'Trong', 'Trong', 'HopLe', 'Nhieu'])
+Oracle expects rejection but assets were created.
+Failed asserting that actual size 2 matches expected size 0.
+
+/app/tests/Feature/Ktpm/CreateAssetPairwiseTest.php:102
+
+FAILURES!
+Tests: 18, Assertions: 46, Failures: 4.

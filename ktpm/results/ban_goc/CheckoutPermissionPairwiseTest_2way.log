@@ -5,6 +5,6 @@ Configuration: /app/phpunit.xml
 
 ................                                                  16 / 16 (100%)
 
-Time: 00:04.788, Memory: 91.00 MB
+Time: 00:04.843, Memory: 93.00 MB
 
 OK (16 tests, 16 assertions)

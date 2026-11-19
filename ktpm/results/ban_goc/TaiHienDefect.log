@@ -1,0 +1,72 @@
+PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /app/phpunit.xml
+
+FFF...FF                                                            8 / 8 (100%)
+
+Time: 00:03.922, Memory: 93.00 MB
+
+There were 5 failures:
+
+1) Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest::test_web_create_refuses_checkout_to_nondeployable_status with data set "pending" ('pending')
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php:41
+
+2) Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest::test_web_create_refuses_checkout_to_nondeployable_status with data set "archived" ('archived')
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php:41
+
+3) Tests\Feature\Ktpm\NondeployableCheckoutOnCreateTest::test_web_create_refuses_checkout_to_nondeployable_status with data set "undeployable" ('broken')
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+/app/tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php:41
+
+4) Tests\Feature\Ktpm\SortAssetsByAssignedToTest::test_sort_by_assigned_to_uses_the_assignee_name_for_every_assignee_type
+Assets are not ordered by assignee name (asc).
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'D2-NONE',
+-    1 => 'D2-ASSET',
+-    2 => 'D2-USER',
+-    3 => 'D2-LOCATION',
++    1 => 'D2-LOCATION',
++    2 => 'D2-ASSET',
++    3 => 'D2-USER',
+ ]
+
+/app/tests/Feature/Ktpm/SortAssetsByAssignedToTest.php:42
+
+5) Tests\Feature\Ktpm\SortAssetsByAssignedToTest::test_sort_by_jobtitle_ignores_users_that_only_share_the_assignee_id
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'D2-USER',
+-    1 => 'D2-LOCATION',
++    0 => 'D2-LOCATION',
++    1 => 'D2-USER',
+ ]
+
+/app/tests/Feature/Ktpm/SortAssetsByAssignedToTest.php:65
+
+FAILURES!
+Tests: 8, Assertions: 13, Failures: 5.
