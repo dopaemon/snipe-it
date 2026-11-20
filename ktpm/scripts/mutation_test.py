@@ -5,7 +5,9 @@ mutant, chạy harness M1/M2 bằng từng bộ ca; bộ nào có ít nhất m�
 "giết" được mutant. Mutant không bộ nào giết được nghĩa là lỗi đó nằm ngoài tầm
 của mô hình + oracle, dù chạy lại bao nhiêu lần.
 
-Script sửa file tại chỗ rồi khôi phục, nên chỉ chạy trên cây làm việc sạch
+Mutation cần mã nền xanh, nên script tạm áp các bản sửa đề xuất trong
+ktpm/de_xuat_sua/ (D1, D2) rồi gỡ ra khi xong; mã ứng dụng trong repo vẫn là bản
+pin. Script sửa file tại chỗ rồi khôi phục, nên chỉ chạy trên cây làm việc sạch
 (hoặc trong một bản sao). Chạy: python3 ktpm/scripts/mutation_test.py
 """
 
@@ -16,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
 OUT = ROOT / "ktpm" / "results" / "mutation.tsv"
+PATCHES = sorted(str(p) for p in (ROOT / "ktpm" / "de_xuat_sua").glob("*.patch"))
 SUITES = {"m1": ["2way", "3way", "random", "neg2way", "neg3way"], "m2": ["2way", "3way", "random", "full"]}
 COLUMNS = ["2way", "3way", "random", "neg2way", "neg3way", "full"]
 TESTS = {"m1": "CreateAssetPairwiseTest", "m2": "CheckoutPermissionPairwiseTest"}
@@ -70,6 +73,14 @@ def run(model: str, suite: str) -> bool:
 
 
 def main() -> None:
+    subprocess.run(["git", "apply", *PATCHES], cwd=ROOT, check=True)
+    try:
+        mutate()
+    finally:
+        subprocess.run(["git", "apply", "-R", *PATCHES], cwd=ROOT, check=True)
+
+
+def mutate() -> None:
     for model, suites in SUITES.items():
         assert not any(run(model, s) for s in suites), f"Bản gốc phải xanh trước khi chạy mutation ({model})"
 
