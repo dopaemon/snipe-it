@@ -2,13 +2,14 @@
 
 Thư mục này chứa toàn bộ tài liệu và mã kiểm thử của nhóm cho đề tài **R03 – K06**
 (học phần Kiểm thử phần mềm, Khoa CNTT, Trường Đại học Đà Lạt).
-Phần còn lại của repo là mã nguồn Snipe-IT gốc, giữ nguyên tại commit đã pin.
+Phần còn lại của repo là mã nguồn Snipe-IT gốc, giữ nguyên tại commit đã pin (`app/` không bị sửa).
+Các test trong `tests/Feature/Ktpm/` vì thế **đỏ có chủ đích** ở những ca tái hiện defect D1, D2.
 
 | Mục | Giá trị |
 |---|---|
 | Hệ thống kiểm thử | [grokability/snipe-it](https://github.com/grokability/snipe-it) – quản lý tài sản CNTT |
 | Kỹ thuật | K06 – Combinatorial / Pairwise Testing |
-| Commit pin | `81586d0b830c3a50d867b4382a0784f1ee705207` (mã ứng dụng gốc; nhánh này chỉ thêm `ktpm/`, `tests/Feature/Ktpm/` và bản sửa D1) |
+| Commit pin | `81586d0b830c3a50d867b4382a0784f1ee705207` (mã ứng dụng gốc; nhánh này chỉ thêm `ktpm/` và `tests/`) |
 | Phiên bản ứng dụng | v8.8.0 – build 25378 |
 | Quản lý công việc | GitHub Project "Kiểm thử phần mềm" + Issues của repo |
 
@@ -38,7 +39,8 @@ ktpm/
     run_pairwise_tests.sh      # Sinh ca + chạy harness PHPUnit, xuất JUnit XML
     analyze_results.py         # Bảng metrics và lớp lỗi từ JUnit XML
     mutation_test.py           # Đánh giá khả năng phát hiện lỗi bằng mutant
-  results/                     # Log, JUnit XML, metrics (truoc_sua/, sau_sua/, mutation.tsv)
+  de_xuat_sua/                 # D1.patch, D2.patch: đề xuất sửa kèm RCA, KHÔNG áp vào mã được kiểm thử
+  results/                     # Log, JUnit XML, metrics (ban_goc/ = mã pin, sau_sua*/ = xác nhận oracle)
   docs/
     ket_qua_kiem_thu.md        # Phần G: metrics, defect, RCA, đánh giá
     phan_tich_loi_cai_dat.md   # Phần C/H: sự cố cài đặt và cách sửa

@@ -53,7 +53,10 @@ defect D1 bên dưới không thể bị phát hiện.
 
 ## 2. Kết quả chạy
 
-| Mô hình | Bộ | Số ca | Ca đỏ trước sửa | Ca đỏ sau sửa | Thời gian |
+Mã được kiểm thử là bản pin, **không sửa**. Cột cuối chỉ để xác nhận oracle: tạm áp bản sửa đề xuất
+(`ktpm/de_xuat_sua/`) thì mọi ca đỏ chuyển xanh, nghĩa là các ca đỏ đều do defect chứ không do test viết sai.
+
+| Mô hình | Bộ | Số ca | Ca đỏ trên mã pin | Ca đỏ khi tạm áp đề xuất sửa | Thời gian |
 |---|---|---|---|---|---|
 | M1 | 2way | 18 | 4 | 0 | 9 s |
 | M1 | 3way | 65 | 9 | 0 | 16 s |
@@ -67,9 +70,11 @@ defect D1 bên dưới không thể bị phát hiện.
 | M3 | random | 85 | 0 | 0 | 35 s |
 
 \* Bộ neg chạy trên SQLite in-memory (`sqlite_testing`), các bộ khác chạy trên file SQLite, nên thời gian không so sánh trực tiếp được.
-Các bộ M3 chạy trên `sqlite_testing`; số liệu M3 trước / sau sửa ở `results/truoc_sua_d2/`, `results/sau_sua_d2/`.
+Số liệu thô trên mã pin: `results/ban_goc/` (mọi bộ trừ M1 full) và `results/truoc_sua/` (M1 full).
+Xác nhận oracle: `results/sau_sua/`, `results/sau_sua_d2/`. Test tái hiện D1, D2: `results/ban_goc/TaiHienDefect.xml`
+(8 test, 5 đỏ: 3 ca web của D1, 2 ca của D2; 3 ca API đối chứng xanh).
 
-Với M1, mọi ca đỏ trước sửa đều thuộc **một** lớp lỗi D1 (`analyze_results.py`). Bộ full xác nhận không còn lớp
+Với M1, mọi ca đỏ đều thuộc **một** lớp lỗi D1 (`analyze_results.py`). Bộ full xác nhận không còn lớp
 lỗi nào khác trong không gian mô hình: 576 = 8 tổ hợp (Company, Model, Cost) hợp lệ × 72, nghĩa là D1
 chỉ lộ khi không có giá trị nào khác làm request bị từ chối trước.
 
@@ -88,8 +93,8 @@ không bắt được D1 và D2.
 | Mong đợi | Bị từ chối với lỗi `admin/hardware/form.asset_not_deployable` (như API) |
 | Thực tế | Tài sản được tạo, `assigned_to` = user, có log `checkout`. Tài sản Archived đang "được cấp phát" |
 | Nguyên nhân gốc | `app/Http/Requests/CreateMultipleAssetRequest.php` lấy rule từ `Asset::$rules` mà không thêm `AssetCannotBeCheckedOutToNondeployableStatus`; chỉ `StoreAssetRequest` (API) có rule này (`StoreAssetRequest.php:62`). `AssetsController::store()` gọi `$asset->checkOut()` vô điều kiện (dòng 284–285), và `Asset::checkOut()` không kiểm tra `availableForCheckout()`. Comment trong file (`// should I extend from StoreAssetRequest? FIXME`) cho thấy hai request bị tách và lệch nhau |
-| Sửa | Thêm rule vào `status_id` của `CreateMultipleAssetRequest` (3 dòng) |
-| Kiểm chứng | `tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php`: 3 ca web đỏ trước sửa, xanh sau sửa; 3 ca API xanh cả hai lần (đối chứng). 637 test Assets/Checkouts/Ktpm vẫn xanh |
+| Test tái hiện | `tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php`: 3 ca web **đỏ** trên mã pin; 3 ca API xanh (đối chứng: cùng dữ liệu, khác đường vào) |
+| Đề xuất sửa | `ktpm/de_xuat_sua/D1.patch` (thêm rule vào `status_id`, 3 dòng). **Không áp vào mã được kiểm thử**; chỉ dùng để xác nhận oracle (mục 2) và làm mã nền cho mutation (mục 4) |
 
 ### D2 – Sắp xếp danh sách tài sản theo "Checked out to" sai khi người giữ là location hoặc asset
 
@@ -101,8 +106,8 @@ không bắt được D1 và D2.
 | Mong đợi | X xếp theo tên location (tên đang hiện ở cột "Checked out to") |
 | Thực tế | X xếp theo tên **user id N** – một người không liên quan; nếu không có user id N thì X bị xếp như chưa giao |
 | Nguyên nhân gốc | `Asset::scopeOrderAssigned()` join `users` theo `assets.assigned_to = users.id` mà không xét `assigned_type`. `assigned_to` là khóa đa hình (user / location / asset). Các join khác trong cùng file (`advancedTextSearch`, dòng 1600–1642) đều có điều kiện `assigned_type`; riêng hai scope sắp xếp thì không. `scopeOrderByJobTitle()` mắc đúng lỗi này |
-| Sửa | `app/Models/Asset.php`: join riêng users / locations / assets theo `assigned_type`, sắp xếp theo `COALESCE(tên user, tên location, tên asset)`; thêm điều kiện `assigned_type` vào join của jobtitle |
-| Kiểm chứng | `tests/Feature/Ktpm/SortAssetsByAssignedToTest.php`: 2 test đỏ trước sửa, xanh sau sửa |
+| Test tái hiện | `tests/Feature/Ktpm/SortAssetsByAssignedToTest.php`: 2 test (assigned_to, jobtitle) **đỏ** trên mã pin |
+| Đề xuất sửa | `ktpm/de_xuat_sua/D2.patch`: join theo `assigned_type`, sắp xếp theo tên đang hiển thị. Không áp vào mã được kiểm thử |
 
 **Vì sao 2way bỏ sót.** Cả 4 ca 2way có cặp (`DoiTuongGiu=Location`, `SapXep=assigned_to`) đều kèm một bộ lọc
 loại hết tài sản đã giao (Requestable, RTD, `status_id=Archived`, lọc công ty A). Kết quả rỗng ở đúng phần
@@ -194,3 +199,55 @@ Toàn bộ số liệu trên tái lập bằng các lệnh trong `ktpm/README.md
   parameters"), nên image đặt `LC_ALL=C.UTF-8`.
 - `setup_snipeit.sh` đã chạy thành công từ volume trống (Compose project riêng `ktpmfresh`). Bước
   "thử trên máy thành viên khác" (#102) vẫn cần một thành viên tự chạy.
+
+## 7. Đánh giá tính khả thi khi áp dụng kiểm thử tổ hợp cho Snipe-IT
+
+### 7.1. Chi phí
+
+| Hạng mục | M1 | M2 | M3 | Ghi chú |
+|---|---|---|---|---|
+| Mô hình PICT (dòng tham số) | 8 | 8 | 11 | Sinh ca gần như tức thì |
+| Harness + oracle (dòng PHP) | 121 | 109 | 212 | Phần tốn công nhất |
+| Hạ tầng dùng chung | | | | `ProvidesPictCases` 31, `generate_suites.py` 75, `run_pairwise_tests.sh` 27 dòng |
+
+Chi phí chính **không** nằm ở việc sinh ca mà ở hai việc PICT không làm hộ:
+
+1. **Oracle**: với mỗi tổ hợp phải tính được kết quả đúng mà không đọc mã. M3 cần mô tả hành vi của 11 tham số
+   (phạm vi công ty, floater, 8 loại trạng thái, 10 kiểu tìm kiếm, thứ tự sắp xếp) thành một hàm. Oracle
+   viết sai sẽ báo lỗi giả (O1).
+2. **Dữ liệu cố định (fixture)**: dữ liệu phải đủ đa dạng để mỗi giá trị tham số thực sự tạo khác biệt:
+   M3 dựng 18 tài sản mỗi ca. Thiếu loại dữ liệu nào thì tham số tương ứng vô nghĩa, dù độ phủ cặp vẫn báo 100%.
+
+### 7.2. Hiệu quả
+
+| Mô hình | Vét cạn | 2-way | 3-way | Defect thật |
+|---|---|---|---|---|
+| M1 | 3.456 ca, 613 s | 18 ca, 5 s, **bắt D1** | 65 ca, 11 s, bắt D1 | D1 |
+| M2 | 120 ca, 28 s | 16 ca, 5 s | 38 ca, 8 s | không có |
+| M3 | 368.640 ca, ≈ 39 giờ (ước tính, không chạy) | 85 ca, 36 s, **bỏ sót D2** | 640 ca, 245 s, **bắt D2** | D2 |
+
+- 2-way giảm số ca 192 lần (M1) đến 4.337 lần (M3) và vẫn tìm ra D1 như bộ vét cạn.
+- Hai defect đều nằm trong vùng mà 5.105 test có sẵn của Snipe-IT đã đi qua nhưng không bắt được, vì test
+  có sẵn kiểm từng tham số riêng lẻ. Đây là đúng loại lỗi kỹ thuật tổ hợp nhắm tới.
+- D2 cho thấy giới hạn: 2-way phủ cặp gây lỗi 4 lần, nhưng lần nào cũng bị tham số thứ ba che (mục 3).
+  Bộ ngẫu nhiên cùng 85 ca cũng bỏ sót.
+
+### 7.3. Kết luận
+
+**Khả thi**, với các điều kiện sau:
+
+| Điều kiện | Snipe-IT |
+|---|---|
+| Chức năng có nhiều tham số rời rạc, ít phụ thuộc thứ tự | Có: form tạo tài sản, phân quyền checkout, bộ lọc danh sách, cài đặt FMCS |
+| Viết được oracle từ đặc tả | Được, nhưng tốn công nhất (mục 7.1) |
+| Chạy tự động, rẻ | 2-way cả 3 mô hình < 1 phút: chạy mỗi commit. 3-way ≈ 4,5 phút: chạy hằng đêm hoặc trước release |
+| Tách giá trị không hợp lệ (`~`) để tránh masking | Bắt buộc. Thiếu bước này, M1 2-way chỉ có 2/18 ca đi tới luồng thành công |
+
+Không phù hợp, hoặc phải kết hợp kỹ thuật khác:
+
+- Luồng nhiều bước có trạng thái (checkout → checkin → audit): cần kiểm thử dựa trên trạng thái, pairwise chỉ chọn được giá trị cho từng bước.
+- Giá trị liên tục và biên (giá 0,01; chuỗi 255 ký tự): cần phân tích giá trị biên để chọn giá trị đại diện trước khi đưa vào PICT.
+- Hiệu năng, giao diện, cấu hình hạ tầng (sự cố Passport, race migrate): nằm ngoài mô hình.
+
+Khuyến nghị cho đội QA: dùng 2-way làm bộ hồi quy nhanh, 3-way cho các chức năng rủi ro cao (phân quyền, lọc dữ liệu
+theo công ty), và đo sức mạnh bộ test bằng mutation (mục 4) thay vì chỉ dựa vào độ phủ cặp 100%.
