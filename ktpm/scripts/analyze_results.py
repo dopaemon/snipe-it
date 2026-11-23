@@ -4,8 +4,13 @@ Mỗi ca lỗi được quy về "lớp lỗi" theo tổ hợp tham số kích h
 được bộ nào phát hiện bao nhiêu lớp lỗi (không chỉ bao nhiêu ca đỏ).
 
 Chạy: python3 ktpm/scripts/analyze_results.py [thư mục kết quả]
+
+Trên GitHub Actions (có biến GITHUB_STEP_SUMMARY) script ghi thêm bảng Markdown
+vào trang tóm tắt và một annotation ::error cho mỗi lớp lỗi. Mã thoát là 1 khi
+có ít nhất một ca đỏ, để CI báo đỏ khi bộ ca tìm ra lỗi.
 """
 
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -42,8 +47,9 @@ def load(model: str, suite: str):
     return total, failed
 
 
-def main() -> None:
+def main() -> int:
     print(f"{'Mô hình':8}{'Bộ':8}{'Số ca':>7}{'Ca lỗi':>8}  Lớp lỗi phát hiện")
+    rows, found = [], {}
     for model in TESTS:
         for suite in ("2way", "3way", "random", "neg2way", "neg3way", "full"):
             res = load(model, suite)
@@ -51,8 +57,21 @@ def main() -> None:
                 continue
             total, failed = res
             classes = sorted({defect_class(model, c) for c in failed})
-            print(f"{model.upper():8}{suite:8}{total:7}{len(failed):8}  {'; '.join(classes) or '-'}")
+            for c in failed:
+                found.setdefault(defect_class(model, c), []).append(f"{model.upper()} {suite}")
+            rows.append((model.upper(), suite, total, len(failed), "; ".join(classes) or "-"))
+            print(f"{model.upper():8}{suite:8}{total:7}{len(failed):8}  {rows[-1][4]}")
+
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write("## Kết quả kiểm thử tổ hợp\n\n| Mô hình | Bộ | Số ca | Ca đỏ | Lớp lỗi |\n|---|---|---|---|---|\n")
+            out.writelines(f"| {m} | {s} | {t} | {f} | {c} |\n" for m, s, t, f, c in rows)
+        for defect, where in found.items():
+            # Lớp "khác" là ca đỏ chưa phân loại: lỗi mới hoặc oracle sai, cần người xem.
+            print(f"::error title={defect.split(':')[0]}::{defect} ({len(where)} ca, bộ {', '.join(sorted(set(where)))})")
+
+    return 1 if found else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

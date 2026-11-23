@@ -1,0 +1,69 @@
+# Kiểm thử tổ hợp (pairwise / 3-way) R03-K06 trên mã Snipe-IT đã pin.
+#
+# Job chạy các bộ ca PICT của M1, M2, M3 cùng test tái hiện D1, D2, ghi bảng kết quả
+# lên trang Summary, gắn annotation cho từng lớp lỗi và tải JUnit XML/log lên Artifacts.
+# Job ĐỎ khi bộ ca tìm ra lỗi: đó là kết quả mong muốn của kiểm thử, không phải lỗi build.
+# Môi trường giống hệt máy local: cùng image ktpm/Dockerfile.test (PHP 8.4, PICT pin ab76c25).
+
+name: KTPM - Kiểm thử tổ hợp (PICT)
+
+on:
+  push:
+    branches: ['ktpm/**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suites:
+        description: 'Các bộ ca, cách nhau bởi dấu cách (2way 3way random neg2way neg3way full)'
+        default: '2way neg2way 3way'
+
+jobs:
+  pairwise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # 3way cần có: D2 chỉ lộ ở tương tác 3 tham số, 2way bỏ sót (ket_qua_kiem_thu.md, mục 3).
+      SUITES: ${{ inputs.suites || '2way neg2way 3way' }}
+      RUN: docker run --rm -v ${{ github.workspace }}:/app -w /app -e DB_CONNECTION=sqlite_testing ktpm-php
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dựng image kiểm thử (PHP 8.4 + PICT pin)
+        run: docker build -t ktpm-php - < ktpm/Dockerfile.test
+
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('composer.lock', 'ktpm/Dockerfile.test') }}
+
+      - name: Cài dependency và khóa ứng dụng
+        run: |
+          $RUN composer install --no-interaction --no-progress --no-scripts -q
+          $RUN sh -c 'cp .env.testing.example .env.testing && cp .env.testing.example .env && php artisan key:generate -q && php artisan passport:keys -q'
+
+      - name: Sinh bộ ca bằng PICT và kiểm tra tái lập
+        run: |
+          $RUN python3 ktpm/models/generate_suites.py
+          # Bộ ca commit trong repo phải trùng với bộ PICT vừa sinh, nếu không số liệu báo cáo không tái lập được.
+          git diff --exit-code --stat ktpm/cases
+
+      - name: Chạy harness pairwise
+        run: $RUN bash ktpm/scripts/run_pairwise_tests.sh $SUITES
+
+      - name: Chạy test tái hiện D1, D2
+        run: $RUN vendor/bin/phpunit tests/Feature/Ktpm/NondeployableCheckoutOnCreateTest.php tests/Feature/Ktpm/SortAssetsByAssignedToTest.php --log-junit ktpm/results/TaiHienDefect.xml || true
+
+      - name: Tải kết quả lên Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ktpm-results
+          path: |
+            ktpm/results/*.xml
+            ktpm/results/*.log
+            ktpm/results/*.txt
+
+      # Chạy trên runner (không trong container) để ghi được $GITHUB_STEP_SUMMARY và annotation.
+      # Thoát mã 1 khi có ca đỏ, nên job đỏ đúng lúc bộ ca tìm ra lỗi.
+      - name: Phân tích kết quả, báo lỗi tìm được
+        run: python3 ktpm/scripts/analyze_results.py ktpm/results
