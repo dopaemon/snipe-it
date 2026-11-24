@@ -144,6 +144,20 @@ ktpm python3 ktpm/scripts/mutation_test.py
 
 Bộ `full` của M1 có 3.456 ca, mất khoảng 10 phút.
 
+### CI/CD (GitHub Actions)
+
+`.github/workflows/ktpm-pairwise.yml` chạy tự động khi push lên nhánh `ktpm/**`, khi mở PR, hoặc bấm tay
+(tab Actions → "KTPM - Kiểm thử tổ hợp (PICT)" → Run workflow, chọn bộ ca). Mỗi lần chạy:
+
+1. dựng đúng image `ktpm/Dockerfile.test` (PHP 8.4, PICT pin `ab76c25`) như máy local;
+2. sinh lại bộ ca bằng PICT và **đỏ nếu khác** bộ ca đã commit (bảo đảm số liệu báo cáo tái lập được);
+3. chạy harness M1, M2, M3 (mặc định `2way neg2way 3way`, khoảng 6 phút) và test tái hiện D1, D2;
+4. ghi bảng kết quả lên trang Summary, gắn annotation `D1`, `D2` cho từng lớp lỗi, tải JUnit XML + log lên Artifacts;
+5. **job đỏ khi bộ ca tìm ra lỗi.** Trên mã pin, job đỏ với D1 và D2 là kết quả đúng. Ca đỏ không thuộc
+   lớp nào đã biết hiện thành annotation `khác: ...`: lỗi mới hoặc oracle sai, cần người xem.
+
+Workflow cũ `ktpm-php-tests.yml` chỉ chạy testsuite `Unit`, không bị ảnh hưởng.
+
 ## Tiến độ
 
 | Phần | Nội dung | Trạng thái |
