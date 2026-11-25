@@ -96,5 +96,6 @@
 - Tag `ktpm-baseline` không tồn tại cả ở local lẫn `origin` (`git ls-remote --tags origin` rỗng).
 - Kể cả checkout đúng commit pin `81586d0b83`, thư mục `ktpm/` chưa có ở commit đó nên
   `bash ktpm/scripts/setup_snipeit.sh` không chạy được.
-- **Giải pháp:** README hướng dẫn clone nhánh chứa `ktpm/`; mã ứng dụng trên nhánh này chỉ khác
-  commit pin ở bản sửa D1 (`git diff 81586d0b83 -- app database` để kiểm tra).
+- **Giải pháp:** README hướng dẫn clone nhánh chứa `ktpm/`; mã ứng dụng trên nhánh này giữ nguyên
+  commit pin (`git diff --stat 81586d0b83 -- app database` rỗng), bản sửa D1, D2 chỉ nằm ở `ktpm/de_xuat_sua/`.
+- **Log lần chạy trên máy sạch:** `ktpm/results/setup_may_sach.log` (28/11/2026).

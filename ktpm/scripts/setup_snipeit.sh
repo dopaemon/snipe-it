@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Dựng Snipe-IT cho đề tài R03-K06 trên máy mới.
-# Chạy từ thư mục gốc của repo, sau khi đã `git checkout ktpm-baseline`.
+# Chạy từ thư mục gốc của repo, trên nhánh có thư mục ktpm/ (xem ktpm/README.md).
 set -euo pipefail
 
 DC="${DC:-docker compose -f dev.docker-compose.yml}"
