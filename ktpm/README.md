@@ -120,7 +120,8 @@ Sinh bộ ca (ghi vào `ktpm/cases/`) và in độ phủ 2-way / 3-way:
 ktpm python3 ktpm/models/generate_suites.py
 ```
 
-Chạy harness với một bộ ca (`KTPM_SUITE` = `2way` mặc định, `3way`, `random`, `full`):
+Chạy harness với một bộ ca (`KTPM_SUITE` = `2way` mặc định, `3way`, `random`, `neg2way`, `neg3way`, `full`;
+M3 không có `full`, `neg*` chỉ có ở M1):
 
 ```bash
 ktpm php artisan test --compact tests/Feature/Ktpm
@@ -131,7 +132,7 @@ docker run --rm -v "$PWD":/app -e DB_CONNECTION=sqlite_testing -e KTPM_SUITE=3wa
 Chạy mọi bộ, xuất JUnit XML + log vào `ktpm/results/`, rồi lập bảng metrics:
 
 ```bash
-ktpm bash ktpm/scripts/run_pairwise_tests.sh 2way 3way random full
+ktpm bash ktpm/scripts/run_pairwise_tests.sh 2way 3way random neg2way neg3way
 ktpm python3 ktpm/scripts/analyze_results.py ktpm/results
 ```
 
@@ -143,6 +144,19 @@ ktpm python3 ktpm/scripts/mutation_test.py
 ```
 
 Bộ `full` của M1 có 3.456 ca, mất khoảng 10 phút.
+
+### Cấu hình test
+
+| Mục | Giá trị | Ở đâu |
+|---|---|---|
+| Image chạy test | PHP 8.4 CLI + Composer + Python 3 + PICT (commit `ab76c25`, build từ nguồn) | `ktpm/Dockerfile.test` |
+| CSDL test | SQLite `:memory:`, rollback sau mỗi ca (`LazilyRefreshDatabase` trong `tests/TestCase.php`) | `DB_CONNECTION=sqlite_testing`, `config/database.php` |
+| Cấu hình PHPUnit | `phpunit.xml` gốc của Snipe-IT, không sửa | `phpunit.xml` |
+| Biến môi trường | `.env.testing` sao từ `.env.testing.example`, khóa app và khóa Passport sinh mới | lệnh `key:generate`, `passport:keys` ở trên |
+| Chọn bộ ca | biến `KTPM_SUITE` (mặc định `2way`) | `tests/Support/ProvidesPictCases.php` |
+| Hạt giống ngẫu nhiên | bộ `random`: seed `20261128`; PICT không dùng `/r` nên bộ 2-way/3-way tất định | `ktpm/models/generate_suites.py` |
+| Thiết lập mặc định mỗi ca | cài đặt mặc định của `Tests\TestCase`; FMCS (M1, M2, M3), floater và hiện lưu trữ (M3) bật/tắt theo tham số của ca | các harness trong `tests/Feature/Ktpm/` |
+| Máy đã chạy | macOS 26.7 (arm64) + Docker Desktop | `ktpm/results/` |
 
 ### CI/CD (GitHub Actions)
 
@@ -167,6 +181,6 @@ Workflow cũ `ktpm-php-tests.yml` chỉ chạy testsuite `Unit`, không bị ả
 | E | Mô hình PICT, oracle, bộ ca 2/3-way | Hoàn thành |
 | F | Harness PHPUnit, JUnit XML | Hoàn thành |
 | G | So sánh 2-way/3-way/ngẫu nhiên, defect D1, D2, mutation | Hoàn thành – `docs/ket_qua_kiem_thu.md` |
-| H | Tái lập trên máy sạch | Đã chạy trên Compose project mới; cần thử thêm trên máy thành viên khác |
+| H | Tái lập trên máy sạch | Đã chạy trên Compose project mới (`results/setup_may_sach.log`); cần thử thêm trên máy thành viên khác |
 
 Chi tiết từng việc xem trong Issues và GitHub Project của repo.
