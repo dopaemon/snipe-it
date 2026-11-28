@@ -6,8 +6,12 @@ Mỗi ca lỗi được quy về "lớp lỗi" theo tổ hợp tham số kích h
 Chạy: python3 ktpm/scripts/analyze_results.py [thư mục kết quả]
 
 Trên GitHub Actions (có biến GITHUB_STEP_SUMMARY) script ghi thêm bảng Markdown
-vào trang tóm tắt và một annotation ::error cho mỗi lớp lỗi. Mã thoát là 1 khi
-có ít nhất một ca đỏ, để CI báo đỏ khi bộ ca tìm ra lỗi.
+vào trang tóm tắt và một annotation cho mỗi lớp lỗi.
+
+KTPM_KNOWN liệt kê các defect đã biết (vd "D1 D2"). Khi đặt biến này, ca đỏ thuộc
+defect đã biết chỉ là cảnh báo; mã thoát là 1 khi có ca đỏ chưa phân loại hoặc khi
+một defect đã biết không còn bị phát hiện (bộ ca yếu đi hoặc mã đã đổi). Không đặt
+biến thì mọi ca đỏ đều làm mã thoát là 1.
 """
 
 import os
@@ -66,11 +70,20 @@ def main() -> int:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
             out.write("## Kết quả kiểm thử tổ hợp\n\n| Mô hình | Bộ | Số ca | Ca đỏ | Lớp lỗi |\n|---|---|---|---|---|\n")
             out.writelines(f"| {m} | {s} | {t} | {f} | {c} |\n" for m, s, t, f, c in rows)
-        for defect, where in found.items():
-            # Lớp "khác" là ca đỏ chưa phân loại: lỗi mới hoặc oracle sai, cần người xem.
-            print(f"::error title={defect.split(':')[0]}::{defect} ({len(where)} ca, bộ {', '.join(sorted(set(where)))})")
 
-    return 1 if found else 0
+    known = os.environ.get("KTPM_KNOWN", "").split()
+    bad = False
+    for defect, where in found.items():
+        # Lớp "khác" là ca đỏ chưa phân loại: lỗi mới hoặc oracle sai, cần người xem.
+        code = defect.split(":")[0]
+        level = "warning" if code in known else "error"
+        bad |= level == "error"
+        print(f"::{level} title={code}::{defect} ({len(where)} ca, bộ {', '.join(sorted(set(where)))})")
+    for code in known:
+        if not any(d.split(":")[0] == code for d in found):
+            bad = True
+            print(f"::error title={code} không còn bị phát hiện::bộ ca không còn bắt được {code}: kiểm tra mô hình/harness, hoặc mã đã sửa lỗi thì bỏ {code} khỏi KTPM_KNOWN")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

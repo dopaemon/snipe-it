@@ -167,8 +167,12 @@ Bộ `full` của M1 có 3.456 ca, mất khoảng 10 phút.
 2. sinh lại bộ ca bằng PICT và **đỏ nếu khác** bộ ca đã commit (bảo đảm số liệu báo cáo tái lập được);
 3. chạy harness M1, M2, M3 (mặc định `2way neg2way 3way`, khoảng 6 phút) và test tái hiện D1, D2;
 4. ghi bảng kết quả lên trang Summary, gắn annotation `D1`, `D2` cho từng lớp lỗi, tải JUnit XML + log lên Artifacts;
-5. **job đỏ khi bộ ca tìm ra lỗi.** Trên mã pin, job đỏ với D1 và D2 là kết quả đúng. Ca đỏ không thuộc
-   lớp nào đã biết hiện thành annotation `khác: ...`: lỗi mới hoặc oracle sai, cần người xem.
+5. D1, D2 là **defect đã biết** (`KTPM_KNOWN="D1 D2"`): mỗi lần chạy phải bắt lại được cả hai, hiện thành
+   annotation cảnh báo (vàng) kèm số ca, và job **xanh**. Job **đỏ** khi:
+   - có ca đỏ không thuộc lớp nào đã biết (annotation `khác: ...`): lỗi mới hoặc oracle sai, cần người xem;
+   - D1 hoặc D2 không còn bị phát hiện: bộ ca/harness yếu đi, hoặc mã đã sửa lỗi (khi đó bỏ khỏi `KTPM_KNOWN`).
+
+   Bấm tay với bộ ca khác mặc định thì `KTPM_KNOWN` để trống: mọi ca đỏ đều làm job đỏ.
 
 Workflow cũ `ktpm-php-tests.yml` chỉ chạy testsuite `Unit`, không bị ảnh hưởng.
 

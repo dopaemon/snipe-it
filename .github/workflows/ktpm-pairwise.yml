@@ -2,7 +2,8 @@
 #
 # Job chạy các bộ ca PICT của M1, M2, M3 cùng test tái hiện D1, D2, ghi bảng kết quả
 # lên trang Summary, gắn annotation cho từng lớp lỗi và tải JUnit XML/log lên Artifacts.
-# Job ĐỎ khi bộ ca tìm ra lỗi: đó là kết quả mong muốn của kiểm thử, không phải lỗi build.
+# D1, D2 là defect đã biết (KTPM_KNOWN): bị phát hiện thì hiện cảnh báo, job vẫn xanh.
+# Job ĐỎ khi có ca đỏ chưa phân loại (lỗi mới/oracle sai) hoặc khi D1/D2 không còn bị bắt.
 # Môi trường giống hệt máy local: cùng image ktpm/Dockerfile.test (PHP 8.4, PICT pin ab76c25).
 
 name: KTPM - Kiểm thử tổ hợp (PICT)
@@ -24,6 +25,8 @@ jobs:
     env:
       # 3way cần có: D2 chỉ lộ ở tương tác 3 tham số, 2way bỏ sót (ket_qua_kiem_thu.md, mục 3).
       SUITES: ${{ inputs.suites || '2way neg2way 3way' }}
+      # Chỉ bộ mặc định chắc chắn bắt được cả D1 và D2; chọn bộ khác thì mọi ca đỏ đều làm job đỏ.
+      KTPM_KNOWN: ${{ inputs.suites && '' || 'D1 D2' }}
       RUN: docker run --rm -v ${{ github.workspace }}:/app -w /app -e DB_CONNECTION=sqlite_testing ktpm-php
     steps:
       - uses: actions/checkout@v4
@@ -64,6 +67,5 @@ jobs:
             ktpm/results/*.txt
 
       # Chạy trên runner (không trong container) để ghi được $GITHUB_STEP_SUMMARY và annotation.
-      # Thoát mã 1 khi có ca đỏ, nên job đỏ đúng lúc bộ ca tìm ra lỗi.
       - name: Phân tích kết quả, báo lỗi tìm được
         run: python3 ktpm/scripts/analyze_results.py ktpm/results
