@@ -197,11 +197,12 @@ Toàn bộ số liệu trên tái lập bằng các lệnh trong `ktpm/README.md
   `Dockerfile.test` pin theo commit.
 - PICT đọc sai mô hình có ký tự UTF-8 dưới locale `C` ("Order cannot be larger than number of
   parameters"), nên image đặt `LC_ALL=C.UTF-8`.
-- `setup_snipeit.sh` đã chạy thành công từ volume trống (Compose project riêng `ktpmfresh`). Bước
-  "thử trên máy thành viên khác" (#102) vẫn cần một thành viên tự chạy.
-- **GitHub Actions** (`ktpm-pairwise.yml`, lần chạy 46100124756, 28/11/2026, commit `5ea6ec2971`, `ubuntu-latest`,
+- `setup_snipeit.sh` đã chạy thành công từ volume trống (Compose project riêng `ktpmfresh`).
+- **GitHub Actions** (`ktpm-pairwise.yml`, lần chạy 46100124756, 28/11/2026, `ubuntu-latest`,
   7 phút 30 giây): bộ ca PICT sinh lại trên Linux trùng bộ đã commit; số ca đỏ trùng bảng mục 2
-  (M1 2way 4, neg2way 9, 3way 9; M3 3way 1; M2 0). Job đỏ với annotation D1 (22 ca) và D2 (1 ca), đúng thiết kế.
+  (M1 2way 4, neg2way 9, 3way 9; M3 3way 1; M2 0). Lần đó job đỏ với annotation D1 (22 ca) và D2 (1 ca).
+  Sau khi D1, D2 được khai báo là defect đã biết (`KTPM_KNOWN`), lần chạy 46113280765
+  xanh với hai cảnh báo D1, D2 cùng số ca; job chỉ đỏ khi có ca đỏ mới hoặc D1/D2 không còn bị bắt.
 
 ## 7. Đánh giá tính khả thi khi áp dụng kiểm thử tổ hợp cho Snipe-IT
 
